@@ -1,0 +1,18 @@
+# Log của colcon build
+log/
+
+# Log của ArduPilot SITL (dataflash *.BIN) và MAVProxy (telemetry)
+logs/
+*.tlog
+*.tlog.raw
+
+# Kết quả build của colcon (sinh lại bằng colcon build)
+build/
+install/
+
+# File ArduPilot SITL tự tạo ở thư mục đang chạy
+eeprom.bin
+mav.parm
+terrain/
+# Lua do sim_mission.launch.py tự chép từ src/atmo_control/lua/
+/scripts/

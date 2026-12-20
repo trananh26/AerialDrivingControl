@@ -219,8 +219,9 @@ thuộc trạng thái):
 ```
 a_des = (luật ADRC) − Ŵᵀh(e_p, e_v),     s = e_v + λ e_p,     Ŵ̇ = −Γ h s − σΓŴ
 ```
-Lưới 5×5 hàm Gauss trên (e/e_n, ė/ė_n). Γ = 0,5 (vị trí), 5 (tư thế): Γ lớn làm RBF và
-ESO cùng ước lượng một nhiễu và chọi nhau (offline: RMS 53 mm với Γ = 2/20, 38 mm với 0,5/5).
+Lưới 5×5 hàm Gauss trên (e/e_n, ė/ė_n). Γ = 0,2 (vị trí), 5 (tư thế), hệ số quên σ = 0,5:
+phần nhiễu chậm đã có ESO gánh, Γ lớn hoặc σ nhỏ làm RBF và ESO cùng ước lượng một nhiễu
+và chọi nhau (offline lý tưởng: RMS 25 mm với Γ 0,5 σ 0,01; 7 mm với Γ 0,2 σ 0,5).
 
 ### Fuzzy-ADRC (`fuzzy_adrc/`)
 
@@ -292,7 +293,7 @@ trễ motor 30 ms, nhiễu đo.
 | PID | 7,8 / 26,7 | 82,3 / 240,5 |
 | SMC | 3,2 / 9,0 | 281,8 / 436,6 |
 | ADRC | 8,3 / 25,4 | 48,5 / 188,6 |
-| RBF-ADRC | (xem bản đã chỉnh) | 37,7 / 167,4 |
+| RBF-ADRC | 7,0 / 26 | 44,2 / 176 |
 | Fuzzy-ADRC | 6,8 / 20,9 | 46,3 / 173,2 |
 | Fuzzy-SMC | 7,5 / 22,8 | 296,3 / 428,2 |
 | RBF-SMC | 3,2 / 11,9 | 38,9 / 182,5 |
@@ -303,7 +304,30 @@ không có tích phân nên còn sai số tĩnh ~0,3 m.
 
 ### Gazebo + SITL (trọn nhiệm vụ, kịch bản mặc định)
 
-KET_QUA_SITL
+Log: `~/AtmoLogs/<bộ>_20261220_13xxxx`. Cả 7 bộ chạy trọn nhiệm vụ, không ABORT, không
+bão hòa cánh. "Trên không" bỏ 1 s cuối pha bay (bánh đã chạm đất). Lệch ngang chạy đất
+không phụ thuộc bộ bay (cùng Kanayama, χ = 3,2), ghi để kiểm tra.
+
+| Bộ điều khiển | Trên không RMS / max (mm) | roll / pitch max (°) | u TB | Lệch ngang chạy thẳng / vòng tròn RMS (mm) |
+|---|---|---|---|---|
+| PID | 14,4 / 42,7 | 2,6 / 2,8 | 0,424 | 5,1 / 36,6 |
+| SMC | 11,7 / 49,7 | 2,4 / 3,4 | 0,425 | 3,4 / 40,1 |
+| ADRC | 11,7 / 45,8 | 1,9 / 3,1 | 0,424 | 6,5 / 46,0 |
+| RBF-ADRC | 14,9 / 68,9 | 2,4 / 3,1 | 0,424 | 3,0 / 38,4 |
+| Fuzzy-ADRC | 11,2 / 39,6 | 2,1 / 5,6 | 0,424 | 6,4 / 38,8 |
+| Fuzzy-SMC | 15,4 / 43,6 | 2,1 / 2,7 | 0,424 | 5,8 / 39,7 |
+| RBF-SMC | **10,5** / **39,1** | 2,2 / 2,9 | 0,424 | 5,1 / 39,8 |
+
+Nhận xét:
+
+- Trên SITL mọi bộ đều trong khoảng 10–15 mm vì mô hình Gazebo gần với mô hình điều
+  khiển (chỉ lệch lực đẩy ~5 %, đã bù bằng `kT_scale` 0,95). Phần lớn sai số còn lại là
+  nhiễu ước lượng EKF và các lần SITL đứng hình 0,4–0,7 s, không phải do luật điều khiển.
+- RBF-SMC tốt nhất ở cả SITL lẫn offline có nhiễu; fuzzy-ADRC và ADRC theo sau.
+- SMC/fuzzy-SMC tốt trên SITL nhưng kém hẳn khi có sai lệch mô hình lớn (offline): không
+  có tích phân hay ước lượng nhiễu.
+- Trước khi đặt χ = 3,2, vòng tròn chạy đất lệch ngang RMS 283 mm (robot quay chậm gấp
+  3,2 lần lệnh do bánh trượt ngang).
 
 ---
 
