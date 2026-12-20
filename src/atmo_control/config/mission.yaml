@@ -1,0 +1,36 @@
+# Tham số node atmo_mission (xem doc/atmo_control.md). Kịch bản mặc định thu nhỏ từ
+# bảng 4.9 của báo cáo cho vừa đường băng Gazebo.
+/**:
+  ros__parameters:
+    controller: pid            # pid | smc | adrc | rbf_adrc | fuzzy_adrc | fuzzy_smc | rbf_smc
+    rate: 100.0                # Hz
+    # Chạy đất 1
+    drive1_length: 2.0         # m (0 = bỏ)
+    drive_speed: 0.5           # m/s
+    drive_accel: 0.5           # m/s²
+    # Cất cánh: mở tay rồi tăng lực đẩy đều
+    takeoff_phi: 0.785398      # rad (π/4)
+    spinup_factor: 1.15        # × u_hover(φ cất cánh)
+    spinup_ramp: 1.5           # s
+    # Bay
+    altitude: 2.0              # m trên mặt đất
+    climb_time: 6.0            # s
+    flight_path: eight         # eight | hover
+    eight_size: 1.5            # m (A = B)
+    eight_time: 20.0           # s
+    hover_time: 8.0            # s (flight_path = hover)
+    # Hạ độ cao và đáp
+    land_phi: 0.87             # rad, góc gập khi chạm đất
+    descent_time: 10.0         # s
+    touch_margin: 0.15         # m, điểm ảo dưới mức chạm để bánh chạm khi còn hạ
+    land_ramp: 1.5             # s
+    # Chạy đất 2
+    drive2_radius: 1.0         # m (> 0 rẽ trái, 0 = bỏ)
+    drive2_laps: 1.0
+    # Motor
+    kT_scale: 0.95             # lực đẩy thật / mô hình (SITL: treo ở u = 0,40 thay vì 0,381)
+    pwm_min: 1100.0
+    pwm_max: 1900.0
+    tilt_abort_deg: 60.0
+    stale_timeout: 1.0         # s, trễ pose/IMU tối đa trước khi ABORT
+    log_dir: ~/AtmoLogs

@@ -1,0 +1,379 @@
+<?xml version="1.0"?>
+<!-- TỰ SINH bởi src/atmo_robot/tools/gen_atmo_model.py từ models/atmo/model.sdf.
+     Robot bay–chạy biến hình, giải pháp B, bản 2 kg. Đơn vị SI.
+     Hệ trục: x trước, y trái, z lên; gốc base_link ở tâm thân, ngang trục khớp.
+     Khớp: fold_left/right_joint = φ (0 bay, π/2 chạy); wheel_i_joint > 0 là chạy tới
+     khi φ = π/2; rotor_i_joint quay quanh trục lực đẩy (1, 2 CCW; 3, 4 CW).
+     Bánh 3 mimic bánh 2 (trái), bánh 4 mimic bánh 1 (phải): mỗi bên 1 motor + đai.
+     Mesh dùng package://atmo_robot/... (MATLAB: importrobot(..., "MeshPath", ...)). -->
+<robot name="atmo">
+  <material name="atmo_0"><color rgba="0.24 0.26 0.30 1"/></material>
+  <material name="atmo_1"><color rgba="0.18 0.54 0.30 1"/></material>
+  <material name="atmo_2"><color rgba="0.54 0.57 0.61 1"/></material>
+  <material name="atmo_3"><color rgba="0.15 0.27 0.66 1"/></material>
+  <material name="atmo_4"><color rgba="0.75 0.54 0.18 1"/></material>
+  <material name="atmo_5"><color rgba="0.60 0.65 0.72 1"/></material>
+  <material name="atmo_6"><color rgba="0.88 0.15 0.18 1"/></material>
+  <material name="atmo_7"><color rgba="1.0 0.78 0.10 1"/></material>
+  <material name="atmo_8"><color rgba="0.11 0.12 0.13 1"/></material>
+  <material name="atmo_9"><color rgba="0.16 0.50 0.83 1"/></material>
+  <material name="atmo_10"><color rgba="0.85 0.30 0.20 1"/></material>
+
+  <link name="base_inertia"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1"/><inertia ixx="0.0025" ixy="0" ixz="0" iyy="0.0068" iyz="0" izz="0.0085"/></inertial></link>
+
+  <link name="base_link">
+    <visual name="body"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.28 0.129 0.06"/></geometry><material name="atmo_0"/></visual>
+    <visual name="battery"><origin xyz="0.01 0 0.0525" rpy="0 0 0"/><geometry><box size="0.075 0.038 0.045"/></geometry><material name="atmo_1"/></visual>
+    <visual name="fc_esc"><origin xyz="-0.07 0 0.04" rpy="0 0 0"/><geometry><box size="0.036 0.036 0.02"/></geometry><material name="atmo_1"/></visual>
+    <visual name="gps_mast"><origin xyz="0.075 0 0.065" rpy="0 0 0"/><geometry><cylinder radius="0.004" length="0.07"/></geometry><material name="atmo_2"/></visual>
+    <visual name="gps"><origin xyz="0.075 0 0.102" rpy="0 0 0"/><geometry><cylinder radius="0.018" length="0.008"/></geometry><material name="atmo_1"/></visual>
+    <visual name="servo_left"><origin xyz="0 0.0525 0" rpy="0 0 0"/><geometry><box size="0.04 0.02 0.04"/></geometry><material name="atmo_3"/></visual>
+    <visual name="bracket_left_+1"><origin xyz="0.07 0.08225 0" rpy="0 0 0"/><geometry><box size="0.016 0.0355 0.02"/></geometry><material name="atmo_4"/></visual>
+    <visual name="bearing_left_+1"><origin xyz="0.07 0.1 0" rpy="0 1.5708 0"/><geometry><cylinder radius="0.012" length="0.016"/></geometry><material name="atmo_4"/></visual>
+    <visual name="bracket_left_-1"><origin xyz="-0.07 0.08225 0" rpy="0 0 0"/><geometry><box size="0.016 0.0355 0.02"/></geometry><material name="atmo_4"/></visual>
+    <visual name="bearing_left_-1"><origin xyz="-0.07 0.1 0" rpy="0 1.5708 0"/><geometry><cylinder radius="0.012" length="0.016"/></geometry><material name="atmo_4"/></visual>
+    <visual name="servo_right"><origin xyz="0 -0.0525 0" rpy="0 0 0"/><geometry><box size="0.04 0.02 0.04"/></geometry><material name="atmo_3"/></visual>
+    <visual name="bracket_right_+1"><origin xyz="0.07 -0.08225 0" rpy="0 0 0"/><geometry><box size="0.016 0.0355 0.02"/></geometry><material name="atmo_4"/></visual>
+    <visual name="bearing_right_+1"><origin xyz="0.07 -0.1 0" rpy="0 1.5708 0"/><geometry><cylinder radius="0.012" length="0.016"/></geometry><material name="atmo_4"/></visual>
+    <visual name="bracket_right_-1"><origin xyz="-0.07 -0.08225 0" rpy="0 0 0"/><geometry><box size="0.016 0.0355 0.02"/></geometry><material name="atmo_4"/></visual>
+    <visual name="bearing_right_-1"><origin xyz="-0.07 -0.1 0" rpy="0 1.5708 0"/><geometry><cylinder radius="0.012" length="0.016"/></geometry><material name="atmo_4"/></visual>
+    <collision name="body_collision"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.28 0.129 0.06"/></geometry></collision>
+  </link>
+
+  <link name="arm_left">
+    <inertial><origin xyz="0 0.09 0" rpy="0 0 0"/><mass value="0.315"/><inertia ixx="0.000332365" ixy="0" ixz="0" iyy="0.00440436" iyz="0" izz="0.00456556"/></inertial>
+    <visual name="axle"><origin xyz="0 0 0" rpy="0 1.5708 0"/><geometry><cylinder radius="0.005" length="0.17"/></geometry><material name="atmo_4"/></visual>
+    <visual name="plate"><origin xyz="0 0.05 -0.0275" rpy="0 0 0"/><geometry><box size="0.1196 0.09 0.003"/></geometry><material name="atmo_5"/></visual>
+    <visual name="rib_+1"><origin xyz="0.0779 0.09 -0.023" rpy="0 0 0"/><geometry><box size="0.0402 0.003 0.012"/></geometry><material name="atmo_5"/></visual>
+    <visual name="tab_+1"><origin xyz="0.124 0.09 -0.0275" rpy="0 0 0"/><geometry><box size="0.06 0.016 0.003"/></geometry><material name="atmo_5"/></visual>
+    <visual name="lever_+1"><origin xyz="0.055 0.012 -0.01375" rpy="0 0 0"/><geometry><box size="0.012 0.024 0.0275"/></geometry><material name="atmo_5"/></visual>
+    <visual name="post_+1"><origin xyz="0.14 0.09 -0.02075" rpy="0 0 0"/><geometry><cylinder radius="0.01" length="0.0135"/></geometry><material name="atmo_2"/></visual>
+    <visual name="bearing_+1"><origin xyz="0.14 0.09 -0.019" rpy="0 0 0"/><geometry><cylinder radius="0.02" length="0.007"/></geometry><material name="atmo_4"/></visual>
+    <visual name="prop_motor_+1"><origin xyz="0.14 0.09 -0.005" rpy="0 0 0"/><geometry><cylinder radius="0.015" length="0.018"/></geometry><material name="atmo_2"/></visual>
+    <visual name="idler_+1"><origin xyz="0.0143662 0.041893 -0.0205" rpy="0 0 0"/><geometry><cylinder radius="0.008" length="0.007"/></geometry><material name="atmo_2"/></visual>
+    <visual name="rib_-1"><origin xyz="-0.0779 0.09 -0.023" rpy="0 0 0"/><geometry><box size="0.0402 0.003 0.012"/></geometry><material name="atmo_5"/></visual>
+    <visual name="tab_-1"><origin xyz="-0.124 0.09 -0.0275" rpy="0 0 0"/><geometry><box size="0.06 0.016 0.003"/></geometry><material name="atmo_5"/></visual>
+    <visual name="lever_-1"><origin xyz="-0.055 0.012 -0.01375" rpy="0 0 0"/><geometry><box size="0.012 0.024 0.0275"/></geometry><material name="atmo_5"/></visual>
+    <visual name="post_-1"><origin xyz="-0.14 0.09 -0.02075" rpy="0 0 0"/><geometry><cylinder radius="0.01" length="0.0135"/></geometry><material name="atmo_2"/></visual>
+    <visual name="bearing_-1"><origin xyz="-0.14 0.09 -0.019" rpy="0 0 0"/><geometry><cylinder radius="0.02" length="0.007"/></geometry><material name="atmo_4"/></visual>
+    <visual name="prop_motor_-1"><origin xyz="-0.14 0.09 -0.005" rpy="0 0 0"/><geometry><cylinder radius="0.015" length="0.018"/></geometry><material name="atmo_2"/></visual>
+    <visual name="idler_-1"><origin xyz="-0.0143662 0.041893 -0.0205" rpy="0 0 0"/><geometry><cylinder radius="0.008" length="0.007"/></geometry><material name="atmo_2"/></visual>
+    <visual name="wheel_motor"><origin xyz="0 0.029893 0.001" rpy="0 0 0"/><geometry><cylinder radius="0.0125" length="0.034"/></geometry><material name="atmo_6"/></visual>
+    <visual name="motor_pulley"><origin xyz="0 0.029893 -0.0205" rpy="0 0 0"/><geometry><cylinder radius="0.0063662" length="0.007"/></geometry><material name="atmo_7"/></visual>
+    <visual name="belt"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://atmo_robot/models/atmo/meshes/belt_left.stl"/></geometry><material name="atmo_7"/></visual>
+  </link>
+
+  <link name="arm_right">
+    <inertial><origin xyz="0 -0.09 0" rpy="0 0 0"/><mass value="0.315"/><inertia ixx="0.000332365" ixy="0" ixz="0" iyy="0.00440436" iyz="0" izz="0.00456556"/></inertial>
+    <visual name="axle"><origin xyz="0 0 0" rpy="0 1.5708 0"/><geometry><cylinder radius="0.005" length="0.17"/></geometry><material name="atmo_4"/></visual>
+    <visual name="plate"><origin xyz="0 -0.05 -0.0275" rpy="0 0 0"/><geometry><box size="0.1196 0.09 0.003"/></geometry><material name="atmo_5"/></visual>
+    <visual name="rib_+1"><origin xyz="0.0779 -0.09 -0.023" rpy="0 0 0"/><geometry><box size="0.0402 0.003 0.012"/></geometry><material name="atmo_5"/></visual>
+    <visual name="tab_+1"><origin xyz="0.124 -0.09 -0.0275" rpy="0 0 0"/><geometry><box size="0.06 0.016 0.003"/></geometry><material name="atmo_5"/></visual>
+    <visual name="lever_+1"><origin xyz="0.055 -0.012 -0.01375" rpy="0 0 0"/><geometry><box size="0.012 0.024 0.0275"/></geometry><material name="atmo_5"/></visual>
+    <visual name="post_+1"><origin xyz="0.14 -0.09 -0.02075" rpy="0 0 0"/><geometry><cylinder radius="0.01" length="0.0135"/></geometry><material name="atmo_2"/></visual>
+    <visual name="bearing_+1"><origin xyz="0.14 -0.09 -0.019" rpy="0 0 0"/><geometry><cylinder radius="0.02" length="0.007"/></geometry><material name="atmo_4"/></visual>
+    <visual name="prop_motor_+1"><origin xyz="0.14 -0.09 -0.005" rpy="0 0 0"/><geometry><cylinder radius="0.015" length="0.018"/></geometry><material name="atmo_2"/></visual>
+    <visual name="idler_+1"><origin xyz="0.0143662 -0.041893 -0.0205" rpy="0 0 0"/><geometry><cylinder radius="0.008" length="0.007"/></geometry><material name="atmo_2"/></visual>
+    <visual name="rib_-1"><origin xyz="-0.0779 -0.09 -0.023" rpy="0 0 0"/><geometry><box size="0.0402 0.003 0.012"/></geometry><material name="atmo_5"/></visual>
+    <visual name="tab_-1"><origin xyz="-0.124 -0.09 -0.0275" rpy="0 0 0"/><geometry><box size="0.06 0.016 0.003"/></geometry><material name="atmo_5"/></visual>
+    <visual name="lever_-1"><origin xyz="-0.055 -0.012 -0.01375" rpy="0 0 0"/><geometry><box size="0.012 0.024 0.0275"/></geometry><material name="atmo_5"/></visual>
+    <visual name="post_-1"><origin xyz="-0.14 -0.09 -0.02075" rpy="0 0 0"/><geometry><cylinder radius="0.01" length="0.0135"/></geometry><material name="atmo_2"/></visual>
+    <visual name="bearing_-1"><origin xyz="-0.14 -0.09 -0.019" rpy="0 0 0"/><geometry><cylinder radius="0.02" length="0.007"/></geometry><material name="atmo_4"/></visual>
+    <visual name="prop_motor_-1"><origin xyz="-0.14 -0.09 -0.005" rpy="0 0 0"/><geometry><cylinder radius="0.015" length="0.018"/></geometry><material name="atmo_2"/></visual>
+    <visual name="idler_-1"><origin xyz="-0.0143662 -0.041893 -0.0205" rpy="0 0 0"/><geometry><cylinder radius="0.008" length="0.007"/></geometry><material name="atmo_2"/></visual>
+    <visual name="wheel_motor"><origin xyz="0 -0.029893 0.001" rpy="0 0 0"/><geometry><cylinder radius="0.0125" length="0.034"/></geometry><material name="atmo_6"/></visual>
+    <visual name="motor_pulley"><origin xyz="0 -0.029893 -0.0205" rpy="0 0 0"/><geometry><cylinder radius="0.0063662" length="0.007"/></geometry><material name="atmo_7"/></visual>
+    <visual name="belt"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://atmo_robot/models/atmo/meshes/belt_right.stl"/></geometry><material name="atmo_7"/></visual>
+  </link>
+
+  <link name="wheel_1">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.09"/><inertia ixx="0.000333818" ixy="0" ixz="0" iyy="0.000333818" iyz="0" izz="0.00065322"/></inertial>
+    <visual name="rim"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://atmo_robot/models/atmo/meshes/rim.stl"/></geometry><material name="atmo_8"/></visual>
+    <visual name="ring_gear"><origin xyz="0 0 -0.0205" rpy="0 0 0"/><geometry><mesh filename="package://atmo_robot/models/atmo/meshes/ring_gear.stl"/></geometry><material name="atmo_7"/></visual>
+    <visual name="spoke_0"><origin xyz="0.0416125 0.024025 -0.014" rpy="0 0 0.523599"/><geometry><box size="0.0641 0.004 0.003"/></geometry><material name="atmo_8"/></visual>
+    <visual name="spoke_1"><origin xyz="-0.0416125 0.024025 -0.014" rpy="0 0 2.61799"/><geometry><box size="0.0641 0.004 0.003"/></geometry><material name="atmo_8"/></visual>
+    <visual name="spoke_2"><origin xyz="-8.82664e-18 -0.04805 -0.014" rpy="0 0 4.71239"/><geometry><box size="0.0641 0.004 0.003"/></geometry><material name="atmo_8"/></visual>
+    <collision name="tire_0"><origin xyz="0.0745 0 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_1"><origin xyz="0.0733682 0.0129368 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_2"><origin xyz="0.0700071 0.0254805 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_3"><origin xyz="0.0645189 0.03725 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_4"><origin xyz="0.0570703 0.0478877 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_5"><origin xyz="0.0478877 0.0570703 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_6"><origin xyz="0.03725 0.0645189 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_7"><origin xyz="0.0254805 0.0700071 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_8"><origin xyz="0.0129368 0.0733682 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_9"><origin xyz="4.56181e-18 0.0745 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_10"><origin xyz="-0.0129368 0.0733682 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_11"><origin xyz="-0.0254805 0.0700071 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_12"><origin xyz="-0.03725 0.0645189 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_13"><origin xyz="-0.0478877 0.0570703 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_14"><origin xyz="-0.0570703 0.0478877 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_15"><origin xyz="-0.0645189 0.03725 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_16"><origin xyz="-0.0700071 0.0254805 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_17"><origin xyz="-0.0733682 0.0129368 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_18"><origin xyz="-0.0745 9.12362e-18 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_19"><origin xyz="-0.0733682 -0.0129368 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_20"><origin xyz="-0.0700071 -0.0254805 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_21"><origin xyz="-0.0645189 -0.03725 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_22"><origin xyz="-0.0570703 -0.0478877 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_23"><origin xyz="-0.0478877 -0.0570703 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_24"><origin xyz="-0.03725 -0.0645189 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_25"><origin xyz="-0.0254805 -0.0700071 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_26"><origin xyz="-0.0129368 -0.0733682 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_27"><origin xyz="-1.36854e-17 -0.0745 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_28"><origin xyz="0.0129368 -0.0733682 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_29"><origin xyz="0.0254805 -0.0700071 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_30"><origin xyz="0.03725 -0.0645189 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_31"><origin xyz="0.0478877 -0.0570703 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_32"><origin xyz="0.0570703 -0.0478877 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_33"><origin xyz="0.0645189 -0.03725 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_34"><origin xyz="0.0700071 -0.0254805 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_35"><origin xyz="0.0733682 -0.0129368 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+  </link>
+
+  <link name="rotor_1">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.008"/><inertia ixx="7.7e-06" ixy="0" ixz="0" iyy="7.7e-06" iyz="0" izz="1.5e-05"/></inertial>
+    <visual name="hub"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.009" length="0.01"/></geometry><material name="atmo_2"/></visual>
+    <visual name="blades"><origin xyz="0 0 0" rpy="0.2 0 0.785398"/><geometry><box size="0.1524 0.014 0.002"/></geometry><material name="atmo_9"/></visual>
+  </link>
+
+  <link name="wheel_2">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.09"/><inertia ixx="0.000333818" ixy="0" ixz="0" iyy="0.000333818" iyz="0" izz="0.00065322"/></inertial>
+    <visual name="rim"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://atmo_robot/models/atmo/meshes/rim.stl"/></geometry><material name="atmo_8"/></visual>
+    <visual name="ring_gear"><origin xyz="0 0 -0.0205" rpy="0 0 0"/><geometry><mesh filename="package://atmo_robot/models/atmo/meshes/ring_gear.stl"/></geometry><material name="atmo_7"/></visual>
+    <visual name="spoke_0"><origin xyz="0.0416125 0.024025 -0.014" rpy="0 0 0.523599"/><geometry><box size="0.0641 0.004 0.003"/></geometry><material name="atmo_8"/></visual>
+    <visual name="spoke_1"><origin xyz="-0.0416125 0.024025 -0.014" rpy="0 0 2.61799"/><geometry><box size="0.0641 0.004 0.003"/></geometry><material name="atmo_8"/></visual>
+    <visual name="spoke_2"><origin xyz="-8.82664e-18 -0.04805 -0.014" rpy="0 0 4.71239"/><geometry><box size="0.0641 0.004 0.003"/></geometry><material name="atmo_8"/></visual>
+    <collision name="tire_0"><origin xyz="0.0745 0 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_1"><origin xyz="0.0733682 0.0129368 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_2"><origin xyz="0.0700071 0.0254805 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_3"><origin xyz="0.0645189 0.03725 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_4"><origin xyz="0.0570703 0.0478877 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_5"><origin xyz="0.0478877 0.0570703 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_6"><origin xyz="0.03725 0.0645189 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_7"><origin xyz="0.0254805 0.0700071 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_8"><origin xyz="0.0129368 0.0733682 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_9"><origin xyz="4.56181e-18 0.0745 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_10"><origin xyz="-0.0129368 0.0733682 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_11"><origin xyz="-0.0254805 0.0700071 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_12"><origin xyz="-0.03725 0.0645189 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_13"><origin xyz="-0.0478877 0.0570703 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_14"><origin xyz="-0.0570703 0.0478877 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_15"><origin xyz="-0.0645189 0.03725 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_16"><origin xyz="-0.0700071 0.0254805 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_17"><origin xyz="-0.0733682 0.0129368 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_18"><origin xyz="-0.0745 9.12362e-18 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_19"><origin xyz="-0.0733682 -0.0129368 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_20"><origin xyz="-0.0700071 -0.0254805 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_21"><origin xyz="-0.0645189 -0.03725 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_22"><origin xyz="-0.0570703 -0.0478877 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_23"><origin xyz="-0.0478877 -0.0570703 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_24"><origin xyz="-0.03725 -0.0645189 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_25"><origin xyz="-0.0254805 -0.0700071 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_26"><origin xyz="-0.0129368 -0.0733682 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_27"><origin xyz="-1.36854e-17 -0.0745 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_28"><origin xyz="0.0129368 -0.0733682 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_29"><origin xyz="0.0254805 -0.0700071 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_30"><origin xyz="0.03725 -0.0645189 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_31"><origin xyz="0.0478877 -0.0570703 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_32"><origin xyz="0.0570703 -0.0478877 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_33"><origin xyz="0.0645189 -0.03725 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_34"><origin xyz="0.0700071 -0.0254805 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_35"><origin xyz="0.0733682 -0.0129368 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+  </link>
+
+  <link name="rotor_2">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.008"/><inertia ixx="7.7e-06" ixy="0" ixz="0" iyy="7.7e-06" iyz="0" izz="1.5e-05"/></inertial>
+    <visual name="hub"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.009" length="0.01"/></geometry><material name="atmo_2"/></visual>
+    <visual name="blades"><origin xyz="0 0 0" rpy="0.2 0 0.785398"/><geometry><box size="0.1524 0.014 0.002"/></geometry><material name="atmo_9"/></visual>
+  </link>
+
+  <link name="wheel_3">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.09"/><inertia ixx="0.000333818" ixy="0" ixz="0" iyy="0.000333818" iyz="0" izz="0.00065322"/></inertial>
+    <visual name="rim"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://atmo_robot/models/atmo/meshes/rim.stl"/></geometry><material name="atmo_8"/></visual>
+    <visual name="ring_gear"><origin xyz="0 0 -0.0205" rpy="0 0 0"/><geometry><mesh filename="package://atmo_robot/models/atmo/meshes/ring_gear.stl"/></geometry><material name="atmo_7"/></visual>
+    <visual name="spoke_0"><origin xyz="0.0416125 0.024025 -0.014" rpy="0 0 0.523599"/><geometry><box size="0.0641 0.004 0.003"/></geometry><material name="atmo_8"/></visual>
+    <visual name="spoke_1"><origin xyz="-0.0416125 0.024025 -0.014" rpy="0 0 2.61799"/><geometry><box size="0.0641 0.004 0.003"/></geometry><material name="atmo_8"/></visual>
+    <visual name="spoke_2"><origin xyz="-8.82664e-18 -0.04805 -0.014" rpy="0 0 4.71239"/><geometry><box size="0.0641 0.004 0.003"/></geometry><material name="atmo_8"/></visual>
+    <collision name="tire_0"><origin xyz="0.0745 0 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_1"><origin xyz="0.0733682 0.0129368 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_2"><origin xyz="0.0700071 0.0254805 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_3"><origin xyz="0.0645189 0.03725 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_4"><origin xyz="0.0570703 0.0478877 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_5"><origin xyz="0.0478877 0.0570703 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_6"><origin xyz="0.03725 0.0645189 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_7"><origin xyz="0.0254805 0.0700071 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_8"><origin xyz="0.0129368 0.0733682 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_9"><origin xyz="4.56181e-18 0.0745 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_10"><origin xyz="-0.0129368 0.0733682 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_11"><origin xyz="-0.0254805 0.0700071 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_12"><origin xyz="-0.03725 0.0645189 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_13"><origin xyz="-0.0478877 0.0570703 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_14"><origin xyz="-0.0570703 0.0478877 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_15"><origin xyz="-0.0645189 0.03725 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_16"><origin xyz="-0.0700071 0.0254805 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_17"><origin xyz="-0.0733682 0.0129368 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_18"><origin xyz="-0.0745 9.12362e-18 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_19"><origin xyz="-0.0733682 -0.0129368 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_20"><origin xyz="-0.0700071 -0.0254805 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_21"><origin xyz="-0.0645189 -0.03725 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_22"><origin xyz="-0.0570703 -0.0478877 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_23"><origin xyz="-0.0478877 -0.0570703 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_24"><origin xyz="-0.03725 -0.0645189 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_25"><origin xyz="-0.0254805 -0.0700071 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_26"><origin xyz="-0.0129368 -0.0733682 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_27"><origin xyz="-1.36854e-17 -0.0745 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_28"><origin xyz="0.0129368 -0.0733682 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_29"><origin xyz="0.0254805 -0.0700071 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_30"><origin xyz="0.03725 -0.0645189 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_31"><origin xyz="0.0478877 -0.0570703 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_32"><origin xyz="0.0570703 -0.0478877 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_33"><origin xyz="0.0645189 -0.03725 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_34"><origin xyz="0.0700071 -0.0254805 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_35"><origin xyz="0.0733682 -0.0129368 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+  </link>
+
+  <link name="rotor_3">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.008"/><inertia ixx="7.7e-06" ixy="0" ixz="0" iyy="7.7e-06" iyz="0" izz="1.5e-05"/></inertial>
+    <visual name="hub"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.009" length="0.01"/></geometry><material name="atmo_2"/></visual>
+    <visual name="blades"><origin xyz="0 0 0" rpy="-0.2 0 0.785398"/><geometry><box size="0.1524 0.014 0.002"/></geometry><material name="atmo_10"/></visual>
+  </link>
+
+  <link name="wheel_4">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.09"/><inertia ixx="0.000333818" ixy="0" ixz="0" iyy="0.000333818" iyz="0" izz="0.00065322"/></inertial>
+    <visual name="rim"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://atmo_robot/models/atmo/meshes/rim.stl"/></geometry><material name="atmo_8"/></visual>
+    <visual name="ring_gear"><origin xyz="0 0 -0.0205" rpy="0 0 0"/><geometry><mesh filename="package://atmo_robot/models/atmo/meshes/ring_gear.stl"/></geometry><material name="atmo_7"/></visual>
+    <visual name="spoke_0"><origin xyz="0.0416125 0.024025 -0.014" rpy="0 0 0.523599"/><geometry><box size="0.0641 0.004 0.003"/></geometry><material name="atmo_8"/></visual>
+    <visual name="spoke_1"><origin xyz="-0.0416125 0.024025 -0.014" rpy="0 0 2.61799"/><geometry><box size="0.0641 0.004 0.003"/></geometry><material name="atmo_8"/></visual>
+    <visual name="spoke_2"><origin xyz="-8.82664e-18 -0.04805 -0.014" rpy="0 0 4.71239"/><geometry><box size="0.0641 0.004 0.003"/></geometry><material name="atmo_8"/></visual>
+    <collision name="tire_0"><origin xyz="0.0745 0 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_1"><origin xyz="0.0733682 0.0129368 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_2"><origin xyz="0.0700071 0.0254805 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_3"><origin xyz="0.0645189 0.03725 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_4"><origin xyz="0.0570703 0.0478877 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_5"><origin xyz="0.0478877 0.0570703 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_6"><origin xyz="0.03725 0.0645189 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_7"><origin xyz="0.0254805 0.0700071 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_8"><origin xyz="0.0129368 0.0733682 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_9"><origin xyz="4.56181e-18 0.0745 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_10"><origin xyz="-0.0129368 0.0733682 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_11"><origin xyz="-0.0254805 0.0700071 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_12"><origin xyz="-0.03725 0.0645189 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_13"><origin xyz="-0.0478877 0.0570703 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_14"><origin xyz="-0.0570703 0.0478877 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_15"><origin xyz="-0.0645189 0.03725 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_16"><origin xyz="-0.0700071 0.0254805 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_17"><origin xyz="-0.0733682 0.0129368 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_18"><origin xyz="-0.0745 9.12362e-18 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_19"><origin xyz="-0.0733682 -0.0129368 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_20"><origin xyz="-0.0700071 -0.0254805 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_21"><origin xyz="-0.0645189 -0.03725 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_22"><origin xyz="-0.0570703 -0.0478877 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_23"><origin xyz="-0.0478877 -0.0570703 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_24"><origin xyz="-0.03725 -0.0645189 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_25"><origin xyz="-0.0254805 -0.0700071 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_26"><origin xyz="-0.0129368 -0.0733682 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_27"><origin xyz="-1.36854e-17 -0.0745 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_28"><origin xyz="0.0129368 -0.0733682 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_29"><origin xyz="0.0254805 -0.0700071 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_30"><origin xyz="0.03725 -0.0645189 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_31"><origin xyz="0.0478877 -0.0570703 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_32"><origin xyz="0.0570703 -0.0478877 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_33"><origin xyz="0.0645189 -0.03725 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_34"><origin xyz="0.0700071 -0.0254805 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+    <collision name="tire_35"><origin xyz="0.0733682 -0.0129368 0" rpy="0 0 0"/><geometry><sphere radius="0.0155"/></geometry></collision>
+  </link>
+
+  <link name="rotor_4">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.008"/><inertia ixx="7.7e-06" ixy="0" ixz="0" iyy="7.7e-06" iyz="0" izz="1.5e-05"/></inertial>
+    <visual name="hub"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.009" length="0.01"/></geometry><material name="atmo_2"/></visual>
+    <visual name="blades"><origin xyz="0 0 0" rpy="-0.2 0 0.785398"/><geometry><box size="0.1524 0.014 0.002"/></geometry><material name="atmo_10"/></visual>
+  </link>
+
+  <link name="imu_link"/>
+
+  <link name="gps_link"/>
+
+  <link name="fcu_link"/>
+
+  <joint name="base_inertia_joint" type="fixed"><parent link="base_link"/><child link="base_inertia"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+
+  <joint name="fold_left_joint" type="revolute">
+    <parent link="base_link"/><child link="arm_left"/>
+    <origin xyz="0 0.1 0" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <limit lower="-0.02" upper="1.5908" effort="3.43" velocity="0.785398"/>
+    <dynamics damping="0.02"/>
+  </joint>
+
+  <joint name="fold_right_joint" type="revolute">
+    <parent link="base_link"/><child link="arm_right"/>
+    <origin xyz="0 -0.1 0" rpy="0 0 0"/><axis xyz="1 0 0"/>
+    <limit lower="-0.02" upper="1.5908" effort="3.43" velocity="0.785398"/>
+    <dynamics damping="0.02"/>
+  </joint>
+
+  <joint name="wheel_1_joint" type="continuous">
+    <parent link="arm_right"/><child link="wheel_1"/>
+    <origin xyz="0.14 -0.09 0" rpy="0 0 0"/><axis xyz="0 0 -1"/>
+    <limit effort="0.74088" velocity="16.6222"/>
+    <dynamics damping="0.001"/>
+  </joint>
+
+  <joint name="rotor_1_joint" type="continuous">
+    <parent link="arm_right"/><child link="rotor_1"/>
+    <origin xyz="0.14 -0.09 0.008" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <dynamics damping="0.0001"/>
+  </joint>
+
+  <joint name="wheel_2_joint" type="continuous">
+    <parent link="arm_left"/><child link="wheel_2"/>
+    <origin xyz="-0.14 0.09 0" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit effort="0.74088" velocity="16.6222"/>
+    <dynamics damping="0.001"/>
+  </joint>
+
+  <joint name="rotor_2_joint" type="continuous">
+    <parent link="arm_left"/><child link="rotor_2"/>
+    <origin xyz="-0.14 0.09 0.008" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <dynamics damping="0.0001"/>
+  </joint>
+
+  <joint name="wheel_3_joint" type="continuous">
+    <parent link="arm_left"/><child link="wheel_3"/>
+    <origin xyz="0.14 0.09 0" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit effort="0.74088" velocity="16.6222"/>
+    <dynamics damping="0.001"/>
+    <mimic joint="wheel_2_joint" multiplier="1" offset="0"/>
+  </joint>
+
+  <joint name="rotor_3_joint" type="continuous">
+    <parent link="arm_left"/><child link="rotor_3"/>
+    <origin xyz="0.14 0.09 0.008" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <dynamics damping="0.0001"/>
+  </joint>
+
+  <joint name="wheel_4_joint" type="continuous">
+    <parent link="arm_right"/><child link="wheel_4"/>
+    <origin xyz="-0.14 -0.09 0" rpy="0 0 0"/><axis xyz="0 0 -1"/>
+    <limit effort="0.74088" velocity="16.6222"/>
+    <dynamics damping="0.001"/>
+    <mimic joint="wheel_1_joint" multiplier="1" offset="0"/>
+  </joint>
+
+  <joint name="rotor_4_joint" type="continuous">
+    <parent link="arm_right"/><child link="rotor_4"/>
+    <origin xyz="-0.14 -0.09 0.008" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <dynamics damping="0.0001"/>
+  </joint>
+
+  <joint name="imu_link_joint" type="fixed"><parent link="base_link"/><child link="imu_link"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+
+  <joint name="gps_link_joint" type="fixed"><parent link="base_link"/><child link="gps_link"/><origin xyz="0.075 0 0.102" rpy="0 0 0"/></joint>
+
+  <joint name="fcu_link_joint" type="fixed"><parent link="base_link"/><child link="fcu_link"/><origin xyz="-0.07 0 0.04" rpy="0 0 0"/></joint>
+
+  <gazebo reference="wheel_1"><mu1>0.8</mu1><mu2>0.8</mu2></gazebo>
+  <gazebo reference="wheel_2"><mu1>0.8</mu1><mu2>0.8</mu2></gazebo>
+  <gazebo reference="wheel_3"><mu1>0.8</mu1><mu2>0.8</mu2></gazebo>
+  <gazebo reference="wheel_4"><mu1>0.8</mu1><mu2>0.8</mu2></gazebo>
+</robot>

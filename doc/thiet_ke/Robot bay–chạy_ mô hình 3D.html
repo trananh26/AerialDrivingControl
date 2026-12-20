@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot bay–chạy: mô hình 3D</title>
+<meta name="claude:search" content="Bản vẽ 3D tương tác của robot bay–chạy biến hình bản thực nghiệm 2 kg: hai tay gập bằng servo, mỗi tay mang hai bánh kiêm vành chắn cánh quạt 6 inch, mỗi bên một motor kéo hai bánh qua đai GT2 kiểu Ω. Kéo thanh trượt góc gập, bật chú thích linh kiện, xem bảng vật tư và kích thước.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f4,#14181d);--fg:light-dark(#1d242c,#e6ebf0);--card:light-dark(#fff,#1e242b);--line:light-dark(#cfd6de,#333c46);--ac:#e8452c;--ok:#1f8a4c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1150px;margin:auto;padding:16px}h1{font-size:24px;margin:0 0 4px;line-height:1.15}h2{font-size:18px;margin:18px 0 6px}p{margin:6px 0}
+#view{position:relative;height:64vh;min-height:360px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;touch-action:none}
+.nh{font:12px/1.2 system-ui,sans-serif;color:#fff;background:rgba(20,26,34,.82);padding:3px 6px;border-radius:4px;white-space:nowrap;pointer-events:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer;min-height:40px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input[type=range]{flex:1;min-width:180px;accent-color:var(--ac)}
+.so{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}
+.so div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.so b{display:block;font-size:20px}.so span{font-size:13px;opacity:.75}
+.ok{color:var(--ok)}.no{color:var(--ac)}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+td.s{text-align:right;white-space:nowrap}.scroll{overflow-x:auto}small{opacity:.75}
+.cot{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+</style></head><body><main>
+<h1>Robot bay–chạy bản thực nghiệm 2 kg (giải pháp B)</h1>
+<p><small>Hai tay gập quanh trục dọc thân, mỗi tay mang 2 bánh kiêm vành chắn cánh 6 inch; mỗi tay một servo gập, mỗi bên một motor kéo 2 bánh qua đai. Kích thước lấy từ atmo_thong_so.m (bản nhỏ); hình khớp với atmo_mo_hinh_3d.m và các file STL.</small></p>
+<div id="view"></div>
+<div class="bar">
+<label for="t">Góc gập φ <b id="deg">90°</b></label><input id="t" type="range" min="0" max="90" value="90"></div>
+<div class="bar">
+<button data-p="0">Bay (0°)</button><button data-p="45">Cất cánh / đáp (45°)</button><button data-p="59">Gập lớn nhất khi bay (59°)</button><button data-p="70">Rẽ trên đất (70°)</button><button data-p="90">Chạy thẳng (90°)</button>
+<label><input id="lb" type="checkbox" checked> Chú thích</label>
+<label><input id="xray" type="checkbox"> Làm mờ, xem truyền động</label>
+<label><input id="spin" type="checkbox" checked> Cánh quay</label></div>
+<div class="bar">Góc nhìn: <button data-v="iso">3D</button><button data-v="top">Trên</button><button data-v="front">Trước</button><button data-v="side">Bên</button><button data-v="under">Dưới</button></div>
+<div class="so">
+<div><span>Nửa vết bánh l<sub>b</sub> = a + (b+R<sub>w</sub>)cosφ</span><b id="ytx"></b></div>
+<div><span>Độ cao trục khớp z<sub>O</sub> = (b+R<sub>w</sub>)sinφ</span><b id="zo"></b></div>
+<div><span>Rẽ trượt (cần l<sub>b</sub> ≥ c = 140 mm)</span><b id="re"></b></div>
+<div><span>Ga cánh để treo (u = mg / 4k<sub>T</sub>cosφ)</span><b id="u"></b></div>
+<div><span>Mô-men mỗi servo khi treo (2T·b)</span><b id="tau"></b></div>
+</div>
+
+<div class="cot">
+<div><h2>Kích thước chính</h2><div class="scroll"><table>
+<tr><th>Thông số</th><th>Giá trị</th></tr>
+<tr><td>a: trục thân → trục khớp</td><td>100 mm</td></tr>
+<tr><td>b: trục khớp → tâm bánh</td><td>90 mm</td></tr>
+<tr><td>c: tâm thân → tâm bánh (trước/sau)</td><td>140 mm</td></tr>
+<tr><td>Khoảng cách tâm cánh (dọc × ngang)</td><td>280 × 380 mm (tỉ lệ 1,36)</td></tr>
+<tr><td>Bánh kiêm vành chắn</td><td>Ø180 × 31 mm, vành dày 10 mm</td></tr>
+<tr><td>Cánh quạt</td><td>6 inch (Ø152 mm), khe hở tới vành 4 mm</td></tr>
+<tr><td>Thân</td><td>280 × 129 × 60 mm</td></tr>
+<tr><td>Bay φ = 0° (dài × rộng × cao)</td><td>460 × 560 × 136 mm</td></tr>
+<tr><td>Rẽ trên đất φ = 70°</td><td>460 × 352 × 280 mm, gầm 139 mm</td></tr>
+<tr><td>Chạy thẳng φ = 90°</td><td>460 × 236 × 286 mm, gầm 150 mm</td></tr>
+<tr><td>Truyền động bánh</td><td>1 motor / bên, đai GT2 kiểu Ω, tỉ số 6,3</td></tr>
+<tr><td>Khối lượng / lực đẩy tối đa</td><td>2,02 kg / 4 × 13 N (T/W = 2,62)</td></tr>
+</table></div></div>
+<div><h2>Bảng vật tư sơ bộ</h2><div class="scroll"><table id="bom"></table></div>
+<p><small>Khối lượng là ước tính để chọn linh kiện; cần cân lại trên mẫu thật và cập nhật vào atmo_thong_so.m.</small></p></div>
+</div>
+<h2>Ghi chú thiết kế</h2>
+<ul>
+<li>Trục khớp nằm ngoài thân (y = ±100 mm), đỡ bằng 2 gối có ổ bi gắn vào thân qua giá đỡ; servo đặt trong thân, truyền tới trục bằng cặp bánh răng. Nên chọn servo ≥ 35 kgf·cm vì khi tăng ga mạnh mô-men gấp 2–3 lần lúc treo.</li>
+<li>Mỗi tay một motor bánh đứng trên tấm tay phía khớp, kéo 2 bánh qua đai GT2 6 mm kiểu Ω (puly 20T → 2 vành răng 126T, 2 puly căng tỳ lưng đai). Bật «Làm mờ» để thấy đường đai.</li>
+<li>Trục khớp dài 170 mm (gối ở x = ±70) vì mép trong vành bánh nằm đúng trên trục khớp (a + b − R<sub>w</sub> = a).</li>
+<li>Thân hẹp (129 mm) hơn khoảng cách hai trục khớp để tấm tay nằm gọn bên thân khi gập 90°.</li>
+<li>Dưới đĩa cánh để thông gió: tấm tay chỉ nằm giữa hai cánh (|x| ≤ 60 mm), nối tới trụ giữa bằng gân carbon 3 mm đứng cạnh. Vành bánh quay trên ổ bi 6804 quanh trụ giữa cố định, nối bằng 3 nan mảnh; vành răng 126T treo dưới nan. Đai đặt cạnh theo dòng khí. Phần đĩa cánh bị che ≈ 11 % (thiết kế cũ có mặt bích đặc che ≈ 95 %).</li>
+<li>Khoảng cách tâm cánh 280 × 380 mm (tỉ lệ 1,36) cho độ nhạy lăn và chúc gần nhau. Đổi lại a = 100 &lt; c = 140 nên không rẽ trượt được ở 90° (giới hạn 77°): robot chạy thẳng ở 90°, mở về 70° khi rẽ (l<sub>b</sub> = 162 mm, gầm 139 mm).</li>
+</ul>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {CSS2DRenderer, CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
+{
+// mm. Hệ thân B: x trước, y trái, z lên, gốc O tâm thân (giống atmo_mo_hinh_3d.m)
+const P={a:100,b:90,c:140,Rw:90,Rp:76.2,m:2.022,kT:13};
+const hw=0.17*P.Rw, dv=0.11*P.Rw, wB=P.a-hw-20, o=hw+12;
+// Bộ đai GT2 kiểu Ω (giống atmo_mo_hinh_3d.m): puly bánh 126T, motor 20T, 2 puly căng Ø16
+const rp=126*2/(2*Math.PI), rm=20*2/(2*Math.PI), ri=8, Lin=P.b-rp, xi=rm+ri, di=Lin-ri, dm=Lin-20, nb=-(hw+5);
+const cungP=(cx,cy,r,t0,t1,n=24)=>Array.from({length:n},(_,k)=>{const t=t0+(t1-t0)*k/(n-1);return [cx+r*Math.cos(t),cy+r*Math.sin(t)];});
+const DAI=[...cungP(P.c,P.b,rp,-Math.PI/2,Math.PI/2),...cungP(-P.c,P.b,rp,Math.PI/2,3*Math.PI/2),
+  ...cungP(-xi,di,ri,Math.PI/2,0),...cungP(0,dm,rm,Math.PI,2*Math.PI),...cungP(xi,di,ri,Math.PI,Math.PI/2),[P.c,Lin]];
+const BOM=[['Khung thân + nắp (in 3D PETG/CF, tấm carbon)',1,'280 × 129 × 60 mm',300],
+ ['Pin LiPo 6S 1300 mAh',1,'≈ 75 × 38 × 45 mm',210],
+ ['Mạch bay + ESC 4-in-1 (có telemetry tốc độ)',1,'30,5 × 30,5 mm',40],
+ ['Máy tính nhúng, thu sóng, GPS',1,'',60],
+ ['Servo gập (servo bus, có phản hồi vị trí)',2,'≥ 35 kgf·cm, bánh răng kim loại',130],
+ ['Encoder từ đo góc φ trên trục khớp',2,'12–14 bit',5],
+ ['Trục khớp Ø10 dài 170, gối ổ bi 6800, giá đỡ, bánh răng',2,'',180],
+ ['Tấm tay giữa + gân, tab (carbon 3 mm) + tay đòn',2,'',170],
+ ['Motor cánh 2306 ≈ 1950 KV',4,'',130],
+ ['Cánh quạt 6 inch',4,'',32],
+ ['Vành bánh Ø180 + lốp',4,'in 3D + TPU',280],
+ ['Ổ bi 6804 + vỏ ổ + 3 nan quay',4,'vành quay quanh trụ giữa',60],
+ ['Motor bánh 25 mm 12 V có encoder',2,'≈ 1000 vòng/ph không tải, kẹt ≥ 3 kgf·cm',140],
+ ['Driver motor bánh (cầu H kép) + 3 bộ hạ áp',1,'≥ 3 A / kênh',50],
+ ['Đai GT2 6 mm kiểu Ω + puly 20T/126T + 2 puly căng',2,'đai ≈ 852 mm, tỉ số 6,3',80],
+ ['Dây, ốc, đầu nối',1,'',70]];
+document.getElementById('bom').innerHTML='<tr><th>Bộ phận</th><th class="s">SL</th><th>Gợi ý</th><th class="s">KL (g)</th></tr>'+
+ BOM.map(r=>`<tr><td>${r[0]}</td><td class="s">${r[1]}</td><td>${r[2]}</td><td class="s">${r[3]}</td></tr>`).join('')+
+ `<tr><td><b>Tổng</b></td><td></td><td></td><td class="s"><b>${BOM.reduce((s,r)=>s+r[3],0)}</b></td></tr>`;
+
+const mat=(c,m=0.3,r=0.55)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+const M={body:mat(0x3d434c),bat:mat(0x2f8a4c),hinge:mat(0xc08a2e,0.7),arm:mat(0x9aa6b8,0.5),
+  rim:mat(0x1c1e22,0,0.9),spoke:mat(0x8a929c,0.7),motor:mat(0x8a929c,0.8),prop:mat(0x2a7fd4,0.1),
+  servo:mat(0x2645a8,0.2),dm:mat(0xe0262f,0.3),belt:mat(0xffc61a,0.2)};
+const mesh=(g,m,par,x=0,y=0,z=0)=>{const q=new THREE.Mesh(g,m);q.position.set(x,y,z);par.add(q);return q;};
+const box=(a,b,c)=>new THREE.BoxGeometry(a,b,c);
+const cylZ=(r,h,n=32)=>new THREE.CylinderGeometry(r,r,h,n).rotateX(Math.PI/2);
+const cylX=(r,h,n=24)=>new THREE.CylinderGeometry(r,r,h,n).rotateZ(Math.PI/2);
+const ring=(ro,ri,h)=>{const s=new THREE.Shape();s.absarc(0,0,ro,0,Math.PI*2,false);
+  const q=new THREE.Path();q.absarc(0,0,ri,0,Math.PI*2,true);s.holes.push(q);
+  return new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false,curveSegments:72}).translate(0,0,-h/2);};
+const labels=[];
+const nhan=(txt,par,x,y,z)=>{const d=document.createElement('div');d.className='nh';d.textContent=txt;
+  const l=new CSS2DObject(d);l.position.set(x,y,z);par.add(l);labels.push(l);};
+
+const robot=new THREE.Group(), arms=[], props=[];
+mesh(box(2*P.c,2*wB,60),M.body,robot);
+mesh(box(75,38,45),M.bat,robot,10,0,52.5); nhan('Pin 6S 1300 mAh',robot,10,0,80);
+mesh(box(36,36,20),M.bat,robot,-70,0,40); nhan('Mạch bay + ESC',robot,-70,0,58);
+mesh(new THREE.CylinderGeometry(4,4,70,12).rotateX(Math.PI/2),M.motor,robot,75,0,65);
+mesh(cylZ(18,8),M.bat,robot,75,0,102); nhan('GPS',robot,75,0,118);
+nhan('Thân 280 × 129 × 60',robot,-60,-wB,-10);
+for(const s of [1,-1]){
+  for(const fx of [1,-1]){
+    mesh(box(16,P.a-wB,20),M.hinge,robot,fx*(P.c-70),s*(wB+P.a)/2,0);
+    mesh(cylX(12,16),M.hinge,robot,fx*(P.c-70),s*P.a,0);
+  }
+  mesh(box(40,20,40),M.servo,robot,0,s*(wB-12),0);
+  if(s>0){nhan('Servo gập (trong thân)',robot,0,wB,25); nhan('Trục khớp + gối ổ bi',robot,P.c-70,P.a,22);}
+  // Tay: quay quanh trục x tại y = s·a. rotation.x = -s·φ cho tâm bánh
+  // E = [±c; s(a + b cosφ); -b sinφ], trục lực đẩy n = [0; s sinφ; cosφ]
+  const arm=new THREE.Group(); arm.position.set(0,s*P.a,0); arm.userData.s=s; robot.add(arm); arms.push(arm);
+  mesh(cylX(5,2*(P.c-55)),M.hinge,arm);               // trục dừng trước mép trong vành
+  const xg=P.c-P.Rp-4, x2=P.c-42;                             // tấm tay chỉ ở giữa 2 cánh
+  mesh(box(2*xg,P.b,3),M.arm,arm,0,s*(10+P.b)/2,-o);
+  for(const fx of [1,-1]){
+    mesh(box(x2-xg+2,3,o+1.5-17),M.arm,arm,fx*(xg-2+x2)/2,s*P.b,-(o+1.5+17)/2);   // gân đứng cạnh
+    mesh(box(60,16,3),M.arm,arm,fx*(P.c-16),s*P.b,-o);}                              // tab dưới trụ
+  for(const fx of [1,-1]) mesh(box(12,24,o),M.arm,arm,fx*(P.c-85),s*12,-o/2);
+  // đai Ω: các đoạn hộp mỏng dọc đường tâm đai
+  for(let k=0;k<DAI.length-1;k++){const [x1,y1]=DAI[k],[x2,y2]=DAI[k+1],L=Math.hypot(x2-x1,y2-y1);if(L<1e-6)continue;
+    const q=mesh(box(L+0.8,1.6,6),M.belt,arm,(x1+x2)/2,s*(y1+y2)/2,nb);q.rotation.z=Math.atan2(s*(y2-y1),x2-x1);}
+  for(const k of [1,-1]){mesh(cylZ(ri,7),M.spoke,arm,k*xi,s*di,nb); mesh(cylZ(2.5,o+nb),M.spoke,arm,k*xi,s*di,(nb-o)/2);}
+  mesh(cylZ(rm,7),M.belt,arm,0,s*dm,nb);
+  mesh(cylZ(12.5,34),M.dm,arm,0,s*dm,1);              // motor bánh đứng trên tấm tay
+  if(s>0){nhan('Tấm tay',arm,-40,s*(P.b*0.35),-o-6); nhan('Motor bánh 25 mm',arm,0,s*dm,24); nhan('Đai GT2 kiểu Ω',arm,-P.c+20,s*(P.b+rp),nb-6); nhan('Puly căng',arm,-xi,s*di,nb-10);}
+  for(const fx of [1,-1]){
+    const hub=new THREE.Group(); hub.position.set(fx*P.c,s*P.b,0); arm.add(hub);
+    mesh(ring(P.Rw,P.Rw-dv,2*hw),M.rim,hub);
+    mesh(ring(rp,rp-6,6),M.belt,hub,0,0,nb);                 // vành răng 126T
+    // không chắn gió dưới cánh: 3 nan quay mảnh + ổ bi ở trụ giữa (bỏ mặt bích đặc, vòng đỡ ở mép)
+    mesh(ring(rp,rp-6,2),M.rim,hub,0,0,-(hw+1));             // cổ vành răng
+    for(let k=0;k<3;k++){const t=2*Math.PI*k/3+Math.PI/6, L=P.Rw-dv-16;
+      mesh(box(L,4,3).translate(L/2+16,0,0).rotateZ(t),M.rim,hub,0,0,-(hw-1.5));}   // nan quay
+    mesh(ring(20,16,7),M.rim,hub,0,0,-(hw+3.5));             // vỏ ổ quay
+    mesh(ring(16,10,7),M.hinge,hub,0,0,-(hw+3.5));           // ổ bi 6804
+    mesh(cylZ(10,o-14),M.spoke,hub,0,0,-(o+14)/2);           // trụ giữa cố định
+    mesh(cylZ(15,18),M.motor,hub,0,0,-5);
+    const pr=new THREE.Group(); pr.position.z=8; hub.add(pr); props.push({g:pr,dir:fx*s});
+    mesh(cylZ(9,10),M.motor,pr);
+    for(const k of [0,Math.PI]){
+      const sh=new THREE.Shape(); sh.moveTo(7,-5); sh.quadraticCurveTo(35,-14,P.Rp,-3);
+      sh.quadraticCurveTo(P.Rp+1,3,P.Rp-6,4); sh.quadraticCurveTo(40,8,7,5);
+      const g=new THREE.ExtrudeGeometry(sh,{depth:2,bevelEnabled:false}).translate(0,0,-1).rotateX(fx*s*0.2).rotateZ(k+Math.PI/4*fx*s);
+      mesh(g,M.prop,pr);
+    }
+    if(s>0&&fx>0){nhan('Vành bánh Ø180 (quay trên ổ bi)',hub,0,P.Rw,hw+8); nhan('Motor cánh 2306',hub,0,-22,-20); nhan('Cánh 6 inch',hub,P.Rp*0.6,-P.Rp*0.3,16);}
+  }
+}
+
+const el=document.getElementById('view');
+const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(35,1,5,8000); cam.up.set(0,0,1);
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true}); ren.setPixelRatio(Math.min(devicePixelRatio,2)); el.appendChild(ren.domElement);
+const lr=new CSS2DRenderer(); lr.domElement.style.cssText='position:absolute;inset:0;pointer-events:none'; el.appendChild(lr.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x556070,2.2));
+const sun=new THREE.DirectionalLight(0xffffff,1.6); sun.position.set(300,200,600); scene.add(sun);
+const grid=new THREE.GridHelper(1200,24,0x8894a0,0x8894a0); grid.rotation.x=Math.PI/2; grid.material.opacity=.35; grid.material.transparent=true; scene.add(grid);
+scene.add(robot);
+const ctl=new OrbitControls(cam,ren.domElement);
+const $=id=>document.getElementById(id);
+const slider=$('t'), spin=$('spin'), xray=$('xray'), lb=$('lb');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches) spin.checked=false;
+let phi=Math.PI/2, goal=phi;
+slider.oninput=()=>{goal=phi=slider.value*Math.PI/180;};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{goal=b.dataset.p*Math.PI/180;});
+function view(v){const d=1100/Math.min(1,cam.aspect*0.9);
+  const dir={iso:[1,.9,.55],top:[-.001,0,1],front:[1,0,.001],side:[0,1,.001],under:[.3,.4,-1]}[v];
+  ctl.target.set(0,0,120); cam.position.copy(new THREE.Vector3(...dir).normalize().multiplyScalar(d).add(ctl.target)); ctl.update();}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
+xray.onchange=()=>{for(const [k,m] of Object.entries(M)){if(['dm','belt','servo','hinge','spoke'].includes(k))continue;
+  m.transparent=xray.checked;m.opacity=xray.checked?0.15:1;m.depthWrite=!xray.checked;m.needsUpdate=true;}};
+lb.onchange=()=>{for(const l of labels) l.visible=lb.checked;};
+function size(){const w=el.clientWidth,h=el.clientHeight;ren.setSize(w,h);lr.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();}
+addEventListener('resize',size); size(); view('iso');
+const bb=new THREE.Box3(); let last=-1;
+function info(d){
+  const r=d*Math.PI/180, ytx=P.a+(P.b+P.Rw)*Math.cos(r), zo=(P.b+P.Rw)*Math.sin(r);
+  $('deg').textContent=d+'°'; $('ytx').textContent=ytx.toFixed(0)+' mm'; $('zo').textContent=zo.toFixed(0)+' mm';
+  const re=$('re'); re.textContent=ytx>=P.c?'được':'không'; re.className=ytx>=P.c?'ok':'no';
+  const W=P.m*9.81, u=W/(4*P.kT*Math.cos(r));
+  $('u').textContent=u>1?'không đủ (>100%)':(u*100).toFixed(0)+'% lực đẩy tối đa';
+  $('tau').textContent=u>1?'—':(W/(2*Math.cos(r))*P.b/1000/0.0981).toFixed(1)+' kgf·cm';
+}
+ren.setAnimationLoop(()=>{
+  phi+=(goal-phi)*0.06;
+  for(const a of arms) a.rotation.x=-a.userData.s*phi;
+  robot.position.z=0; robot.updateMatrixWorld(true); bb.setFromObject(robot); robot.position.z=-bb.min.z;
+  const d=Math.round(phi*180/Math.PI); if(d!==last){slider.value=d; info(d); last=d;}
+  if(spin.checked&&phi<1.05) for(const p of props) p.g.rotation.z+=0.35*p.dir;
+  ctl.update(); ren.render(scene,cam); lr.render(scene,cam);
+});
+}
+</script></body></html>

@@ -1,0 +1,488 @@
+<?xml version="1.0"?>
+<!-- TỰ SINH bởi src/atmo_robot/tools/gen_atmo_model.py — sửa thông số ở đó rồi chạy lại. -->
+<sdf version="1.9">
+  <model name="atmo">
+    <self_collide>false</self_collide>
+    <link name="base_link">
+      <inertial><pose>0 0 0 0 0 0</pose><mass>1</mass><inertia><ixx>0.0025</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.0068</iyy><iyz>0</iyz><izz>0.0085</izz></inertia></inertial>
+      <visual name="body"><pose>0 0 0 0 0 0</pose><geometry><box><size>0.28 0.129 0.06</size></box></geometry><material><ambient>0.24 0.26 0.30 1</ambient><diffuse>0.24 0.26 0.30 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="battery"><pose>0.01 0 0.0525 0 0 0</pose><geometry><box><size>0.075 0.038 0.045</size></box></geometry><material><ambient>0.18 0.54 0.30 1</ambient><diffuse>0.18 0.54 0.30 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="fc_esc"><pose>-0.07 0 0.04 0 0 0</pose><geometry><box><size>0.036 0.036 0.02</size></box></geometry><material><ambient>0.18 0.54 0.30 1</ambient><diffuse>0.18 0.54 0.30 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="gps_mast"><pose>0.075 0 0.065 0 0 0</pose><geometry><cylinder><radius>0.004</radius><length>0.07</length></cylinder></geometry><material><ambient>0.54 0.57 0.61 1</ambient><diffuse>0.54 0.57 0.61 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="gps"><pose>0.075 0 0.102 0 0 0</pose><geometry><cylinder><radius>0.018</radius><length>0.008</length></cylinder></geometry><material><ambient>0.18 0.54 0.30 1</ambient><diffuse>0.18 0.54 0.30 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="servo_left"><pose>0 0.0525 0 0 0 0</pose><geometry><box><size>0.04 0.02 0.04</size></box></geometry><material><ambient>0.15 0.27 0.66 1</ambient><diffuse>0.15 0.27 0.66 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="bracket_left_+1"><pose>0.07 0.08225 0 0 0 0</pose><geometry><box><size>0.016 0.0355 0.02</size></box></geometry><material><ambient>0.75 0.54 0.18 1</ambient><diffuse>0.75 0.54 0.18 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="bearing_left_+1"><pose>0.07 0.1 0 0 1.5708 0</pose><geometry><cylinder><radius>0.012</radius><length>0.016</length></cylinder></geometry><material><ambient>0.75 0.54 0.18 1</ambient><diffuse>0.75 0.54 0.18 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="bracket_left_-1"><pose>-0.07 0.08225 0 0 0 0</pose><geometry><box><size>0.016 0.0355 0.02</size></box></geometry><material><ambient>0.75 0.54 0.18 1</ambient><diffuse>0.75 0.54 0.18 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="bearing_left_-1"><pose>-0.07 0.1 0 0 1.5708 0</pose><geometry><cylinder><radius>0.012</radius><length>0.016</length></cylinder></geometry><material><ambient>0.75 0.54 0.18 1</ambient><diffuse>0.75 0.54 0.18 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="servo_right"><pose>0 -0.0525 0 0 0 0</pose><geometry><box><size>0.04 0.02 0.04</size></box></geometry><material><ambient>0.15 0.27 0.66 1</ambient><diffuse>0.15 0.27 0.66 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="bracket_right_+1"><pose>0.07 -0.08225 0 0 0 0</pose><geometry><box><size>0.016 0.0355 0.02</size></box></geometry><material><ambient>0.75 0.54 0.18 1</ambient><diffuse>0.75 0.54 0.18 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="bearing_right_+1"><pose>0.07 -0.1 0 0 1.5708 0</pose><geometry><cylinder><radius>0.012</radius><length>0.016</length></cylinder></geometry><material><ambient>0.75 0.54 0.18 1</ambient><diffuse>0.75 0.54 0.18 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="bracket_right_-1"><pose>-0.07 -0.08225 0 0 0 0</pose><geometry><box><size>0.016 0.0355 0.02</size></box></geometry><material><ambient>0.75 0.54 0.18 1</ambient><diffuse>0.75 0.54 0.18 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="bearing_right_-1"><pose>-0.07 -0.1 0 0 1.5708 0</pose><geometry><cylinder><radius>0.012</radius><length>0.016</length></cylinder></geometry><material><ambient>0.75 0.54 0.18 1</ambient><diffuse>0.75 0.54 0.18 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <collision name="body_collision"><geometry><box><size>0.28 0.129 0.06</size></box></geometry><surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface></collision>
+
+      <sensor name="air_pressure_sensor" type="air_pressure">
+        <gz_frame_id>base_link</gz_frame_id>
+        <always_on>1</always_on>
+        <update_rate>50</update_rate>
+        <air_pressure><pressure><noise type="gaussian"><mean>0</mean><stddev>3</stddev></noise></pressure></air_pressure>
+      </sensor>
+      <sensor name="magnetometer_sensor" type="magnetometer">
+        <gz_frame_id>base_link</gz_frame_id>
+        <always_on>1</always_on>
+        <update_rate>100</update_rate>
+        <magnetometer>
+          <x><noise type="gaussian"><stddev>0.0001</stddev></noise></x>
+          <y><noise type="gaussian"><stddev>0.0001</stddev></noise></y>
+          <z><noise type="gaussian"><stddev>0.0001</stddev></noise></z>
+        </magnetometer>
+      </sensor>
+      <!-- IMU xoay 180° quanh x: ArduPilot cần hệ z-xuống (xem doc/GHI_CHU_MO_HINH_GAZEBO.md, mục 1) -->
+      <sensor name="imu_sensor" type="imu">
+        <gz_frame_id>base_link</gz_frame_id>
+        <pose degrees="true">0 0 0 180 0 0</pose>
+        <always_on>1</always_on>
+        <update_rate>250</update_rate>
+        <imu>
+          <angular_velocity>
+            <x><noise type="gaussian"><mean>0</mean><stddev>0.0008726646</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0</mean><stddev>0.0008726646</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0</mean><stddev>0.0008726646</stddev></noise></z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x><noise type="gaussian"><mean>0</mean><stddev>0.00637</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0</mean><stddev>0.00637</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0</mean><stddev>0.00686</stddev></noise></z>
+          </linear_acceleration>
+        </imu>
+      </sensor>
+      <sensor name="navsat_sensor" type="navsat">
+        <gz_frame_id>base_link</gz_frame_id>
+        <always_on>1</always_on>
+        <update_rate>30</update_rate>
+      </sensor>
+    </link>
+    <link name="arm_left">
+      <pose>0 0.1 0 0 0 0</pose>
+      <inertial><pose>0 0.09 0 0 0 0</pose><mass>0.315</mass><inertia><ixx>0.000332365</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.00440436</iyy><iyz>0</iyz><izz>0.00456556</izz></inertia></inertial>
+      <visual name="axle"><pose>0 0 0 0 1.5708 0</pose><geometry><cylinder><radius>0.005</radius><length>0.17</length></cylinder></geometry><material><ambient>0.75 0.54 0.18 1</ambient><diffuse>0.75 0.54 0.18 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="plate"><pose>0 0.05 -0.0275 0 0 0</pose><geometry><box><size>0.1196 0.09 0.003</size></box></geometry><material><ambient>0.60 0.65 0.72 1</ambient><diffuse>0.60 0.65 0.72 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="rib_+1"><pose>0.0779 0.09 -0.023 0 0 0</pose><geometry><box><size>0.0402 0.003 0.012</size></box></geometry><material><ambient>0.60 0.65 0.72 1</ambient><diffuse>0.60 0.65 0.72 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="tab_+1"><pose>0.124 0.09 -0.0275 0 0 0</pose><geometry><box><size>0.06 0.016 0.003</size></box></geometry><material><ambient>0.60 0.65 0.72 1</ambient><diffuse>0.60 0.65 0.72 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="lever_+1"><pose>0.055 0.012 -0.01375 0 0 0</pose><geometry><box><size>0.012 0.024 0.0275</size></box></geometry><material><ambient>0.60 0.65 0.72 1</ambient><diffuse>0.60 0.65 0.72 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="post_+1"><pose>0.14 0.09 -0.02075 0 0 0</pose><geometry><cylinder><radius>0.01</radius><length>0.0135</length></cylinder></geometry><material><ambient>0.54 0.57 0.61 1</ambient><diffuse>0.54 0.57 0.61 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="bearing_+1"><pose>0.14 0.09 -0.019 0 0 0</pose><geometry><cylinder><radius>0.02</radius><length>0.007</length></cylinder></geometry><material><ambient>0.75 0.54 0.18 1</ambient><diffuse>0.75 0.54 0.18 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="prop_motor_+1"><pose>0.14 0.09 -0.005 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.018</length></cylinder></geometry><material><ambient>0.54 0.57 0.61 1</ambient><diffuse>0.54 0.57 0.61 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="idler_+1"><pose>0.0143662 0.041893 -0.0205 0 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.007</length></cylinder></geometry><material><ambient>0.54 0.57 0.61 1</ambient><diffuse>0.54 0.57 0.61 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="rib_-1"><pose>-0.0779 0.09 -0.023 0 0 0</pose><geometry><box><size>0.0402 0.003 0.012</size></box></geometry><material><ambient>0.60 0.65 0.72 1</ambient><diffuse>0.60 0.65 0.72 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="tab_-1"><pose>-0.124 0.09 -0.0275 0 0 0</pose><geometry><box><size>0.06 0.016 0.003</size></box></geometry><material><ambient>0.60 0.65 0.72 1</ambient><diffuse>0.60 0.65 0.72 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="lever_-1"><pose>-0.055 0.012 -0.01375 0 0 0</pose><geometry><box><size>0.012 0.024 0.0275</size></box></geometry><material><ambient>0.60 0.65 0.72 1</ambient><diffuse>0.60 0.65 0.72 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="post_-1"><pose>-0.14 0.09 -0.02075 0 0 0</pose><geometry><cylinder><radius>0.01</radius><length>0.0135</length></cylinder></geometry><material><ambient>0.54 0.57 0.61 1</ambient><diffuse>0.54 0.57 0.61 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="bearing_-1"><pose>-0.14 0.09 -0.019 0 0 0</pose><geometry><cylinder><radius>0.02</radius><length>0.007</length></cylinder></geometry><material><ambient>0.75 0.54 0.18 1</ambient><diffuse>0.75 0.54 0.18 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="prop_motor_-1"><pose>-0.14 0.09 -0.005 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.018</length></cylinder></geometry><material><ambient>0.54 0.57 0.61 1</ambient><diffuse>0.54 0.57 0.61 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="idler_-1"><pose>-0.0143662 0.041893 -0.0205 0 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.007</length></cylinder></geometry><material><ambient>0.54 0.57 0.61 1</ambient><diffuse>0.54 0.57 0.61 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="wheel_motor"><pose>0 0.029893 0.001 0 0 0</pose><geometry><cylinder><radius>0.0125</radius><length>0.034</length></cylinder></geometry><material><ambient>0.88 0.15 0.18 1</ambient><diffuse>0.88 0.15 0.18 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="motor_pulley"><pose>0 0.029893 -0.0205 0 0 0</pose><geometry><cylinder><radius>0.0063662</radius><length>0.007</length></cylinder></geometry><material><ambient>1.0 0.78 0.10 1</ambient><diffuse>1.0 0.78 0.10 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="belt"><pose>0 0 0 0 0 0</pose><geometry><mesh><uri>package://atmo_robot/models/atmo/meshes/belt_left.stl</uri></mesh></geometry><material><ambient>1.0 0.78 0.10 1</ambient><diffuse>1.0 0.78 0.10 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+    </link>
+    <joint name="fold_left_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>arm_left</child>
+      <axis>
+        <xyz>-1 0 0</xyz>
+        <limit><lower>-0.02</lower><upper>1.5908</upper>
+          <effort>3.43</effort><velocity>0.785398</velocity></limit>
+        <dynamics><damping>0.02</damping><friction>0.0</friction></dynamics>
+      </axis>
+    </joint>
+    <link name="arm_right">
+      <pose>0 -0.1 0 0 0 0</pose>
+      <inertial><pose>0 -0.09 0 0 0 0</pose><mass>0.315</mass><inertia><ixx>0.000332365</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.00440436</iyy><iyz>0</iyz><izz>0.00456556</izz></inertia></inertial>
+      <visual name="axle"><pose>0 0 0 0 1.5708 0</pose><geometry><cylinder><radius>0.005</radius><length>0.17</length></cylinder></geometry><material><ambient>0.75 0.54 0.18 1</ambient><diffuse>0.75 0.54 0.18 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="plate"><pose>0 -0.05 -0.0275 0 0 0</pose><geometry><box><size>0.1196 0.09 0.003</size></box></geometry><material><ambient>0.60 0.65 0.72 1</ambient><diffuse>0.60 0.65 0.72 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="rib_+1"><pose>0.0779 -0.09 -0.023 0 0 0</pose><geometry><box><size>0.0402 0.003 0.012</size></box></geometry><material><ambient>0.60 0.65 0.72 1</ambient><diffuse>0.60 0.65 0.72 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="tab_+1"><pose>0.124 -0.09 -0.0275 0 0 0</pose><geometry><box><size>0.06 0.016 0.003</size></box></geometry><material><ambient>0.60 0.65 0.72 1</ambient><diffuse>0.60 0.65 0.72 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="lever_+1"><pose>0.055 -0.012 -0.01375 0 0 0</pose><geometry><box><size>0.012 0.024 0.0275</size></box></geometry><material><ambient>0.60 0.65 0.72 1</ambient><diffuse>0.60 0.65 0.72 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="post_+1"><pose>0.14 -0.09 -0.02075 0 0 0</pose><geometry><cylinder><radius>0.01</radius><length>0.0135</length></cylinder></geometry><material><ambient>0.54 0.57 0.61 1</ambient><diffuse>0.54 0.57 0.61 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="bearing_+1"><pose>0.14 -0.09 -0.019 0 0 0</pose><geometry><cylinder><radius>0.02</radius><length>0.007</length></cylinder></geometry><material><ambient>0.75 0.54 0.18 1</ambient><diffuse>0.75 0.54 0.18 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="prop_motor_+1"><pose>0.14 -0.09 -0.005 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.018</length></cylinder></geometry><material><ambient>0.54 0.57 0.61 1</ambient><diffuse>0.54 0.57 0.61 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="idler_+1"><pose>0.0143662 -0.041893 -0.0205 0 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.007</length></cylinder></geometry><material><ambient>0.54 0.57 0.61 1</ambient><diffuse>0.54 0.57 0.61 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="rib_-1"><pose>-0.0779 -0.09 -0.023 0 0 0</pose><geometry><box><size>0.0402 0.003 0.012</size></box></geometry><material><ambient>0.60 0.65 0.72 1</ambient><diffuse>0.60 0.65 0.72 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="tab_-1"><pose>-0.124 -0.09 -0.0275 0 0 0</pose><geometry><box><size>0.06 0.016 0.003</size></box></geometry><material><ambient>0.60 0.65 0.72 1</ambient><diffuse>0.60 0.65 0.72 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="lever_-1"><pose>-0.055 -0.012 -0.01375 0 0 0</pose><geometry><box><size>0.012 0.024 0.0275</size></box></geometry><material><ambient>0.60 0.65 0.72 1</ambient><diffuse>0.60 0.65 0.72 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="post_-1"><pose>-0.14 -0.09 -0.02075 0 0 0</pose><geometry><cylinder><radius>0.01</radius><length>0.0135</length></cylinder></geometry><material><ambient>0.54 0.57 0.61 1</ambient><diffuse>0.54 0.57 0.61 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="bearing_-1"><pose>-0.14 -0.09 -0.019 0 0 0</pose><geometry><cylinder><radius>0.02</radius><length>0.007</length></cylinder></geometry><material><ambient>0.75 0.54 0.18 1</ambient><diffuse>0.75 0.54 0.18 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="prop_motor_-1"><pose>-0.14 -0.09 -0.005 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.018</length></cylinder></geometry><material><ambient>0.54 0.57 0.61 1</ambient><diffuse>0.54 0.57 0.61 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="idler_-1"><pose>-0.0143662 -0.041893 -0.0205 0 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.007</length></cylinder></geometry><material><ambient>0.54 0.57 0.61 1</ambient><diffuse>0.54 0.57 0.61 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="wheel_motor"><pose>0 -0.029893 0.001 0 0 0</pose><geometry><cylinder><radius>0.0125</radius><length>0.034</length></cylinder></geometry><material><ambient>0.88 0.15 0.18 1</ambient><diffuse>0.88 0.15 0.18 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="motor_pulley"><pose>0 -0.029893 -0.0205 0 0 0</pose><geometry><cylinder><radius>0.0063662</radius><length>0.007</length></cylinder></geometry><material><ambient>1.0 0.78 0.10 1</ambient><diffuse>1.0 0.78 0.10 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="belt"><pose>0 0 0 0 0 0</pose><geometry><mesh><uri>package://atmo_robot/models/atmo/meshes/belt_right.stl</uri></mesh></geometry><material><ambient>1.0 0.78 0.10 1</ambient><diffuse>1.0 0.78 0.10 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+    </link>
+    <joint name="fold_right_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>arm_right</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit><lower>-0.02</lower><upper>1.5908</upper>
+          <effort>3.43</effort><velocity>0.785398</velocity></limit>
+        <dynamics><damping>0.02</damping><friction>0.0</friction></dynamics>
+      </axis>
+    </joint>
+    <link name="wheel_1">
+      <pose relative_to="arm_right">0.14 -0.09 0 0 0 0</pose>
+      <inertial><pose>0 0 0 0 0 0</pose><mass>0.09</mass><inertia><ixx>0.000333818</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.000333818</iyy><iyz>0</iyz><izz>0.00065322</izz></inertia></inertial>
+      <visual name="rim"><pose>0 0 0 0 0 0</pose><geometry><mesh><uri>package://atmo_robot/models/atmo/meshes/rim.stl</uri></mesh></geometry><material><ambient>0.11 0.12 0.13 1</ambient><diffuse>0.11 0.12 0.13 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="ring_gear"><pose>0 0 -0.0205 0 0 0</pose><geometry><mesh><uri>package://atmo_robot/models/atmo/meshes/ring_gear.stl</uri></mesh></geometry><material><ambient>1.0 0.78 0.10 1</ambient><diffuse>1.0 0.78 0.10 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="spoke_0"><pose>0.0416125 0.024025 -0.014 0 0 0.523599</pose><geometry><box><size>0.0641 0.004 0.003</size></box></geometry><material><ambient>0.11 0.12 0.13 1</ambient><diffuse>0.11 0.12 0.13 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="spoke_1"><pose>-0.0416125 0.024025 -0.014 0 0 2.61799</pose><geometry><box><size>0.0641 0.004 0.003</size></box></geometry><material><ambient>0.11 0.12 0.13 1</ambient><diffuse>0.11 0.12 0.13 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="spoke_2"><pose>-8.82664e-18 -0.04805 -0.014 0 0 4.71239</pose><geometry><box><size>0.0641 0.004 0.003</size></box></geometry><material><ambient>0.11 0.12 0.13 1</ambient><diffuse>0.11 0.12 0.13 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <collision name="tire_0"><pose>0.0745 0 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_1"><pose>0.0733682 0.0129368 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_2"><pose>0.0700071 0.0254805 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_3"><pose>0.0645189 0.03725 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_4"><pose>0.0570703 0.0478877 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_5"><pose>0.0478877 0.0570703 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_6"><pose>0.03725 0.0645189 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_7"><pose>0.0254805 0.0700071 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_8"><pose>0.0129368 0.0733682 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_9"><pose>4.56181e-18 0.0745 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_10"><pose>-0.0129368 0.0733682 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_11"><pose>-0.0254805 0.0700071 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_12"><pose>-0.03725 0.0645189 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_13"><pose>-0.0478877 0.0570703 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_14"><pose>-0.0570703 0.0478877 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_15"><pose>-0.0645189 0.03725 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_16"><pose>-0.0700071 0.0254805 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_17"><pose>-0.0733682 0.0129368 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_18"><pose>-0.0745 9.12362e-18 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_19"><pose>-0.0733682 -0.0129368 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_20"><pose>-0.0700071 -0.0254805 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_21"><pose>-0.0645189 -0.03725 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_22"><pose>-0.0570703 -0.0478877 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_23"><pose>-0.0478877 -0.0570703 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_24"><pose>-0.03725 -0.0645189 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_25"><pose>-0.0254805 -0.0700071 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_26"><pose>-0.0129368 -0.0733682 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_27"><pose>-1.36854e-17 -0.0745 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_28"><pose>0.0129368 -0.0733682 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_29"><pose>0.0254805 -0.0700071 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_30"><pose>0.03725 -0.0645189 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_31"><pose>0.0478877 -0.0570703 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_32"><pose>0.0570703 -0.0478877 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_33"><pose>0.0645189 -0.03725 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_34"><pose>0.0700071 -0.0254805 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_35"><pose>0.0733682 -0.0129368 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+    </link>
+    <joint name="wheel_1_joint" type="revolute">
+      <parent>arm_right</parent>
+      <child>wheel_1</child>
+      <axis>
+        <xyz>0 0 -1</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+        <dynamics><damping>0.001</damping></dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_1">
+      <pose relative_to="arm_right">0.14 -0.09 0.008 0 0 0</pose>
+      <inertial><pose>0 0 0 0 0 0</pose><mass>0.008</mass><inertia><ixx>7.7e-06</ixx><ixy>0</ixy><ixz>0</ixz><iyy>7.7e-06</iyy><iyz>0</iyz><izz>1.5e-05</izz></inertia></inertial>
+      <visual name="hub"><pose>0 0 0 0 0 0</pose><geometry><cylinder><radius>0.009</radius><length>0.01</length></cylinder></geometry><material><ambient>0.54 0.57 0.61 1</ambient><diffuse>0.54 0.57 0.61 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="blades"><pose>0 0 0 0.2 0 0.785398</pose><geometry><box><size>0.1524 0.014 0.002</size></box></geometry><material><ambient>0.16 0.50 0.83 1</ambient><diffuse>0.16 0.50 0.83 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+    </link>
+    <joint name="rotor_1_joint" type="revolute">
+      <parent>arm_right</parent>
+      <child>rotor_1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+        <dynamics><damping>0.0001</damping></dynamics>
+      </axis>
+    </joint>
+    <link name="wheel_2">
+      <pose relative_to="arm_left">-0.14 0.09 0 0 0 0</pose>
+      <inertial><pose>0 0 0 0 0 0</pose><mass>0.09</mass><inertia><ixx>0.000333818</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.000333818</iyy><iyz>0</iyz><izz>0.00065322</izz></inertia></inertial>
+      <visual name="rim"><pose>0 0 0 0 0 0</pose><geometry><mesh><uri>package://atmo_robot/models/atmo/meshes/rim.stl</uri></mesh></geometry><material><ambient>0.11 0.12 0.13 1</ambient><diffuse>0.11 0.12 0.13 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="ring_gear"><pose>0 0 -0.0205 0 0 0</pose><geometry><mesh><uri>package://atmo_robot/models/atmo/meshes/ring_gear.stl</uri></mesh></geometry><material><ambient>1.0 0.78 0.10 1</ambient><diffuse>1.0 0.78 0.10 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="spoke_0"><pose>0.0416125 0.024025 -0.014 0 0 0.523599</pose><geometry><box><size>0.0641 0.004 0.003</size></box></geometry><material><ambient>0.11 0.12 0.13 1</ambient><diffuse>0.11 0.12 0.13 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="spoke_1"><pose>-0.0416125 0.024025 -0.014 0 0 2.61799</pose><geometry><box><size>0.0641 0.004 0.003</size></box></geometry><material><ambient>0.11 0.12 0.13 1</ambient><diffuse>0.11 0.12 0.13 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="spoke_2"><pose>-8.82664e-18 -0.04805 -0.014 0 0 4.71239</pose><geometry><box><size>0.0641 0.004 0.003</size></box></geometry><material><ambient>0.11 0.12 0.13 1</ambient><diffuse>0.11 0.12 0.13 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <collision name="tire_0"><pose>0.0745 0 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_1"><pose>0.0733682 0.0129368 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_2"><pose>0.0700071 0.0254805 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_3"><pose>0.0645189 0.03725 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_4"><pose>0.0570703 0.0478877 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_5"><pose>0.0478877 0.0570703 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_6"><pose>0.03725 0.0645189 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_7"><pose>0.0254805 0.0700071 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_8"><pose>0.0129368 0.0733682 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_9"><pose>4.56181e-18 0.0745 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_10"><pose>-0.0129368 0.0733682 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_11"><pose>-0.0254805 0.0700071 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_12"><pose>-0.03725 0.0645189 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_13"><pose>-0.0478877 0.0570703 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_14"><pose>-0.0570703 0.0478877 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_15"><pose>-0.0645189 0.03725 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_16"><pose>-0.0700071 0.0254805 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_17"><pose>-0.0733682 0.0129368 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_18"><pose>-0.0745 9.12362e-18 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_19"><pose>-0.0733682 -0.0129368 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_20"><pose>-0.0700071 -0.0254805 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_21"><pose>-0.0645189 -0.03725 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_22"><pose>-0.0570703 -0.0478877 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_23"><pose>-0.0478877 -0.0570703 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_24"><pose>-0.03725 -0.0645189 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_25"><pose>-0.0254805 -0.0700071 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_26"><pose>-0.0129368 -0.0733682 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_27"><pose>-1.36854e-17 -0.0745 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_28"><pose>0.0129368 -0.0733682 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_29"><pose>0.0254805 -0.0700071 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_30"><pose>0.03725 -0.0645189 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_31"><pose>0.0478877 -0.0570703 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_32"><pose>0.0570703 -0.0478877 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_33"><pose>0.0645189 -0.03725 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_34"><pose>0.0700071 -0.0254805 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_35"><pose>0.0733682 -0.0129368 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+    </link>
+    <joint name="wheel_2_joint" type="revolute">
+      <parent>arm_left</parent>
+      <child>wheel_2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+        <dynamics><damping>0.001</damping></dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_2">
+      <pose relative_to="arm_left">-0.14 0.09 0.008 0 0 0</pose>
+      <inertial><pose>0 0 0 0 0 0</pose><mass>0.008</mass><inertia><ixx>7.7e-06</ixx><ixy>0</ixy><ixz>0</ixz><iyy>7.7e-06</iyy><iyz>0</iyz><izz>1.5e-05</izz></inertia></inertial>
+      <visual name="hub"><pose>0 0 0 0 0 0</pose><geometry><cylinder><radius>0.009</radius><length>0.01</length></cylinder></geometry><material><ambient>0.54 0.57 0.61 1</ambient><diffuse>0.54 0.57 0.61 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="blades"><pose>0 0 0 0.2 0 0.785398</pose><geometry><box><size>0.1524 0.014 0.002</size></box></geometry><material><ambient>0.16 0.50 0.83 1</ambient><diffuse>0.16 0.50 0.83 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+    </link>
+    <joint name="rotor_2_joint" type="revolute">
+      <parent>arm_left</parent>
+      <child>rotor_2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+        <dynamics><damping>0.0001</damping></dynamics>
+      </axis>
+    </joint>
+    <link name="wheel_3">
+      <pose relative_to="arm_left">0.14 0.09 0 0 0 0</pose>
+      <inertial><pose>0 0 0 0 0 0</pose><mass>0.09</mass><inertia><ixx>0.000333818</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.000333818</iyy><iyz>0</iyz><izz>0.00065322</izz></inertia></inertial>
+      <visual name="rim"><pose>0 0 0 0 0 0</pose><geometry><mesh><uri>package://atmo_robot/models/atmo/meshes/rim.stl</uri></mesh></geometry><material><ambient>0.11 0.12 0.13 1</ambient><diffuse>0.11 0.12 0.13 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="ring_gear"><pose>0 0 -0.0205 0 0 0</pose><geometry><mesh><uri>package://atmo_robot/models/atmo/meshes/ring_gear.stl</uri></mesh></geometry><material><ambient>1.0 0.78 0.10 1</ambient><diffuse>1.0 0.78 0.10 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="spoke_0"><pose>0.0416125 0.024025 -0.014 0 0 0.523599</pose><geometry><box><size>0.0641 0.004 0.003</size></box></geometry><material><ambient>0.11 0.12 0.13 1</ambient><diffuse>0.11 0.12 0.13 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="spoke_1"><pose>-0.0416125 0.024025 -0.014 0 0 2.61799</pose><geometry><box><size>0.0641 0.004 0.003</size></box></geometry><material><ambient>0.11 0.12 0.13 1</ambient><diffuse>0.11 0.12 0.13 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="spoke_2"><pose>-8.82664e-18 -0.04805 -0.014 0 0 4.71239</pose><geometry><box><size>0.0641 0.004 0.003</size></box></geometry><material><ambient>0.11 0.12 0.13 1</ambient><diffuse>0.11 0.12 0.13 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <collision name="tire_0"><pose>0.0745 0 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_1"><pose>0.0733682 0.0129368 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_2"><pose>0.0700071 0.0254805 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_3"><pose>0.0645189 0.03725 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_4"><pose>0.0570703 0.0478877 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_5"><pose>0.0478877 0.0570703 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_6"><pose>0.03725 0.0645189 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_7"><pose>0.0254805 0.0700071 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_8"><pose>0.0129368 0.0733682 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_9"><pose>4.56181e-18 0.0745 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_10"><pose>-0.0129368 0.0733682 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_11"><pose>-0.0254805 0.0700071 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_12"><pose>-0.03725 0.0645189 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_13"><pose>-0.0478877 0.0570703 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_14"><pose>-0.0570703 0.0478877 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_15"><pose>-0.0645189 0.03725 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_16"><pose>-0.0700071 0.0254805 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_17"><pose>-0.0733682 0.0129368 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_18"><pose>-0.0745 9.12362e-18 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_19"><pose>-0.0733682 -0.0129368 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_20"><pose>-0.0700071 -0.0254805 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_21"><pose>-0.0645189 -0.03725 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_22"><pose>-0.0570703 -0.0478877 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_23"><pose>-0.0478877 -0.0570703 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_24"><pose>-0.03725 -0.0645189 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_25"><pose>-0.0254805 -0.0700071 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_26"><pose>-0.0129368 -0.0733682 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_27"><pose>-1.36854e-17 -0.0745 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_28"><pose>0.0129368 -0.0733682 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_29"><pose>0.0254805 -0.0700071 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_30"><pose>0.03725 -0.0645189 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_31"><pose>0.0478877 -0.0570703 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_32"><pose>0.0570703 -0.0478877 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_33"><pose>0.0645189 -0.03725 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_34"><pose>0.0700071 -0.0254805 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_35"><pose>0.0733682 -0.0129368 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+    </link>
+    <joint name="wheel_3_joint" type="revolute">
+      <parent>arm_left</parent>
+      <child>wheel_3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+        <dynamics><damping>0.001</damping></dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_3">
+      <pose relative_to="arm_left">0.14 0.09 0.008 0 0 0</pose>
+      <inertial><pose>0 0 0 0 0 0</pose><mass>0.008</mass><inertia><ixx>7.7e-06</ixx><ixy>0</ixy><ixz>0</ixz><iyy>7.7e-06</iyy><iyz>0</iyz><izz>1.5e-05</izz></inertia></inertial>
+      <visual name="hub"><pose>0 0 0 0 0 0</pose><geometry><cylinder><radius>0.009</radius><length>0.01</length></cylinder></geometry><material><ambient>0.54 0.57 0.61 1</ambient><diffuse>0.54 0.57 0.61 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="blades"><pose>0 0 0 -0.2 0 0.785398</pose><geometry><box><size>0.1524 0.014 0.002</size></box></geometry><material><ambient>0.85 0.30 0.20 1</ambient><diffuse>0.85 0.30 0.20 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+    </link>
+    <joint name="rotor_3_joint" type="revolute">
+      <parent>arm_left</parent>
+      <child>rotor_3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+        <dynamics><damping>0.0001</damping></dynamics>
+      </axis>
+    </joint>
+    <link name="wheel_4">
+      <pose relative_to="arm_right">-0.14 -0.09 0 0 0 0</pose>
+      <inertial><pose>0 0 0 0 0 0</pose><mass>0.09</mass><inertia><ixx>0.000333818</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.000333818</iyy><iyz>0</iyz><izz>0.00065322</izz></inertia></inertial>
+      <visual name="rim"><pose>0 0 0 0 0 0</pose><geometry><mesh><uri>package://atmo_robot/models/atmo/meshes/rim.stl</uri></mesh></geometry><material><ambient>0.11 0.12 0.13 1</ambient><diffuse>0.11 0.12 0.13 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="ring_gear"><pose>0 0 -0.0205 0 0 0</pose><geometry><mesh><uri>package://atmo_robot/models/atmo/meshes/ring_gear.stl</uri></mesh></geometry><material><ambient>1.0 0.78 0.10 1</ambient><diffuse>1.0 0.78 0.10 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="spoke_0"><pose>0.0416125 0.024025 -0.014 0 0 0.523599</pose><geometry><box><size>0.0641 0.004 0.003</size></box></geometry><material><ambient>0.11 0.12 0.13 1</ambient><diffuse>0.11 0.12 0.13 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="spoke_1"><pose>-0.0416125 0.024025 -0.014 0 0 2.61799</pose><geometry><box><size>0.0641 0.004 0.003</size></box></geometry><material><ambient>0.11 0.12 0.13 1</ambient><diffuse>0.11 0.12 0.13 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="spoke_2"><pose>-8.82664e-18 -0.04805 -0.014 0 0 4.71239</pose><geometry><box><size>0.0641 0.004 0.003</size></box></geometry><material><ambient>0.11 0.12 0.13 1</ambient><diffuse>0.11 0.12 0.13 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <collision name="tire_0"><pose>0.0745 0 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_1"><pose>0.0733682 0.0129368 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_2"><pose>0.0700071 0.0254805 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_3"><pose>0.0645189 0.03725 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_4"><pose>0.0570703 0.0478877 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_5"><pose>0.0478877 0.0570703 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_6"><pose>0.03725 0.0645189 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_7"><pose>0.0254805 0.0700071 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_8"><pose>0.0129368 0.0733682 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_9"><pose>4.56181e-18 0.0745 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_10"><pose>-0.0129368 0.0733682 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_11"><pose>-0.0254805 0.0700071 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_12"><pose>-0.03725 0.0645189 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_13"><pose>-0.0478877 0.0570703 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_14"><pose>-0.0570703 0.0478877 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_15"><pose>-0.0645189 0.03725 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_16"><pose>-0.0700071 0.0254805 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_17"><pose>-0.0733682 0.0129368 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_18"><pose>-0.0745 9.12362e-18 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_19"><pose>-0.0733682 -0.0129368 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_20"><pose>-0.0700071 -0.0254805 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_21"><pose>-0.0645189 -0.03725 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_22"><pose>-0.0570703 -0.0478877 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_23"><pose>-0.0478877 -0.0570703 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_24"><pose>-0.03725 -0.0645189 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_25"><pose>-0.0254805 -0.0700071 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_26"><pose>-0.0129368 -0.0733682 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_27"><pose>-1.36854e-17 -0.0745 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_28"><pose>0.0129368 -0.0733682 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_29"><pose>0.0254805 -0.0700071 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_30"><pose>0.03725 -0.0645189 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_31"><pose>0.0478877 -0.0570703 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_32"><pose>0.0570703 -0.0478877 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_33"><pose>0.0645189 -0.03725 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_34"><pose>0.0700071 -0.0254805 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <collision name="tire_35"><pose>0.0733682 -0.0129368 0 0 0 0</pose><geometry><sphere><radius>0.0155</radius></sphere></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+    </link>
+    <joint name="wheel_4_joint" type="revolute">
+      <parent>arm_right</parent>
+      <child>wheel_4</child>
+      <axis>
+        <xyz>0 0 -1</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+        <dynamics><damping>0.001</damping></dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_4">
+      <pose relative_to="arm_right">-0.14 -0.09 0.008 0 0 0</pose>
+      <inertial><pose>0 0 0 0 0 0</pose><mass>0.008</mass><inertia><ixx>7.7e-06</ixx><ixy>0</ixy><ixz>0</ixz><iyy>7.7e-06</iyy><iyz>0</iyz><izz>1.5e-05</izz></inertia></inertial>
+      <visual name="hub"><pose>0 0 0 0 0 0</pose><geometry><cylinder><radius>0.009</radius><length>0.01</length></cylinder></geometry><material><ambient>0.54 0.57 0.61 1</ambient><diffuse>0.54 0.57 0.61 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="blades"><pose>0 0 0 -0.2 0 0.785398</pose><geometry><box><size>0.1524 0.014 0.002</size></box></geometry><material><ambient>0.85 0.30 0.20 1</ambient><diffuse>0.85 0.30 0.20 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+    </link>
+    <joint name="rotor_4_joint" type="revolute">
+      <parent>arm_right</parent>
+      <child>rotor_4</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+        <dynamics><damping>0.0001</damping></dynamics>
+      </axis>
+    </joint>
+
+    <!-- Servo gập: lệnh góc φ (rad) trên /model/atmo/fold_<side>/cmd_pos -->
+    <plugin filename="gz-sim-joint-position-controller-system"
+      name="gz::sim::systems::JointPositionController">
+      <joint_name>fold_left_joint</joint_name>
+      <topic>/model/atmo/fold_left/cmd_pos</topic>
+      <p_gain>60</p_gain>
+      <i_gain>20</i_gain>
+      <d_gain>0.8</d_gain>
+      <i_max>1.5</i_max>
+      <i_min>-1.5</i_min>
+      <cmd_max>3.43</cmd_max>
+      <cmd_min>-3.43</cmd_min>
+      <initial_position>0</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system"
+      name="gz::sim::systems::JointPositionController">
+      <joint_name>fold_right_joint</joint_name>
+      <topic>/model/atmo/fold_right/cmd_pos</topic>
+      <p_gain>60</p_gain>
+      <i_gain>20</i_gain>
+      <d_gain>0.8</d_gain>
+      <i_max>1.5</i_max>
+      <i_min>-1.5</i_min>
+      <cmd_max>3.43</cmd_max>
+      <cmd_min>-3.43</cmd_min>
+      <initial_position>0</initial_position>
+    </plugin>
+
+    <!-- Motor bánh: 1 motor/bên kéo 2 bánh qua đai, lệnh tốc độ bánh (rad/s)
+         trên /model/atmo/wheel_<side>/cmd_vel; mô-men mỗi bánh giới hạn τ_kẹt·G·η/2 = 0.74 N·m -->
+    <plugin filename="gz-sim-joint-controller-system"
+      name="gz::sim::systems::JointController">
+      <joint_name>wheel_1_joint</joint_name>
+      <topic>/model/atmo/wheel_right/cmd_vel</topic>
+      <use_force_commands>true</use_force_commands>
+      <p_gain>0.05</p_gain>
+      <i_gain>0.2</i_gain>
+      <i_max>0.5</i_max>
+      <i_min>-0.5</i_min>
+      <cmd_max>0.74088</cmd_max>
+      <cmd_min>-0.74088</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-controller-system"
+      name="gz::sim::systems::JointController">
+      <joint_name>wheel_2_joint</joint_name>
+      <topic>/model/atmo/wheel_left/cmd_vel</topic>
+      <use_force_commands>true</use_force_commands>
+      <p_gain>0.05</p_gain>
+      <i_gain>0.2</i_gain>
+      <i_max>0.5</i_max>
+      <i_min>-0.5</i_min>
+      <cmd_max>0.74088</cmd_max>
+      <cmd_min>-0.74088</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-controller-system"
+      name="gz::sim::systems::JointController">
+      <joint_name>wheel_3_joint</joint_name>
+      <topic>/model/atmo/wheel_left/cmd_vel</topic>
+      <use_force_commands>true</use_force_commands>
+      <p_gain>0.05</p_gain>
+      <i_gain>0.2</i_gain>
+      <i_max>0.5</i_max>
+      <i_min>-0.5</i_min>
+      <cmd_max>0.74088</cmd_max>
+      <cmd_min>-0.74088</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-controller-system"
+      name="gz::sim::systems::JointController">
+      <joint_name>wheel_4_joint</joint_name>
+      <topic>/model/atmo/wheel_right/cmd_vel</topic>
+      <use_force_commands>true</use_force_commands>
+      <p_gain>0.05</p_gain>
+      <i_gain>0.2</i_gain>
+      <i_max>0.5</i_max>
+      <i_min>-0.5</i_min>
+      <cmd_max>0.74088</cmd_max>
+      <cmd_min>-0.74088</cmd_min>
+    </plugin>
+  </model>
+</sdf>
