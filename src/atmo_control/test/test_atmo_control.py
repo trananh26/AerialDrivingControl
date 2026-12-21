@@ -102,3 +102,31 @@ def test_controller_tracks_offline(name, model):
     r = simulate(name, model, ideal=True, T_end=20.0)
     assert not r["diverged"]
     assert r["rms"] < 0.05, r
+
+
+def test_ground_tracker_inner_loop_with_yaw_lag():
+    """Robot quay theo lệnh có quán tính (τ = 0,35 s, độ lợi 0,9, như đo trên Gazebo):
+    vòng trong tốc độ quay (gyro) phải giữ lệch ngang trên vòng tròn nhỏ hơn hẳn khi không có."""
+    from atmo_control.common.trajectory import SpeedProfile
+
+    def run(use_gyro):
+        tr = GroundTracker()
+        prof = SpeedProfile(2 * math.pi, 0.5, 0.5, 1.0)
+        x = y = psi = v = w = 0.0
+        tr.reset(0.0, 0.0, 0.0)
+        dt, lat = 0.01, []
+        for k in range(int(prof.T / dt)):
+            vr, wr = prof(k * dt)
+            vc, wc = tr.update(x, y, psi, vr, wr, dt, r_meas=w if use_gyro else None)
+            v += dt / 0.15 * (vc - v)
+            w += dt / 0.35 * (0.9 * wc - w)
+            x += dt * v * math.cos(psi)
+            y += dt * v * math.sin(psi)
+            psi += dt * w
+            Xr, Yr, _ = tr.ref
+            lat.append(-math.sin(psi) * (Xr - x) + math.cos(psi) * (Yr - y))
+        return max(abs(e) for e in lat)
+
+    with_gyro, without = run(True), run(False)
+    assert with_gyro < 0.02
+    assert with_gyro < 0.5 * without

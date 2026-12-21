@@ -11,6 +11,7 @@ Thiết kế (bản vẽ, trang 3D, báo cáo mô hình hóa): [doc/thiet_ke/](d
 | Bạn muốn | Đọc |
 |---|---|
 | Cài đặt máy, build workspace | [doc/ROS2_Gazebo_ArduPilot_Setup.md](doc/ROS2_Gazebo_ArduPilot_Setup.md) |
+| **Chạy mô phỏng từng bước: mở terminal nào, gõ gì, thấy gì** | [doc/HUONG_DAN_CHAY.md](doc/HUONG_DAN_CHAY.md) |
 | Mô hình robot: SDF, URDF, gập, chạy, thông số | [doc/atmo_robot.md](doc/atmo_robot.md) |
 | Bộ điều khiển (PID, SMC, ADRC, RBF-ADRC, fuzzy-ADRC, fuzzy-SMC, RBF-SMC) và nhiệm vụ chạy – bay – chạy | [doc/atmo_control.md](doc/atmo_control.md) |
 | Quy ước khi dựng mô hình Gazebo cho ArduPilot (IMU, lực đẩy, PID) | [doc/GHI_CHU_MO_HINH_GAZEBO.md](doc/GHI_CHU_MO_HINH_GAZEBO.md) |

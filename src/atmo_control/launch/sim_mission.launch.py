@@ -7,7 +7,8 @@ Launch này:
   1. chép lua/atmo_passthrough.lua vào ./scripts/ của thư mục đang chạy (SITL đọc
      script Lua từ <thư mục chạy>/scripts/);
   2. mở Gazebo + robot + SITL + MAVROS + atmo_morph_drive (atmo_robot/atmo_runway.launch.py);
-  3. chạy node atmo_mission với config/mission.yaml và bộ điều khiển đã chọn.
+  3. mở RViz (rviz.launch.py; tắt bằng rviz:=false);
+  4. chạy node atmo_mission với config/mission.yaml và bộ điều khiển đã chọn.
 """
 import os
 import shutil
@@ -15,6 +16,7 @@ import shutil
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction, TimerAction
+from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
@@ -37,6 +39,7 @@ def generate_launch_description():
         DeclareLaunchArgument("controller", default_value="pid",
                               description="pid | smc | adrc | rbf_adrc | fuzzy_adrc | fuzzy_smc | rbf_smc"),
         DeclareLaunchArgument("gui", default_value="true", description="Mở cửa sổ Gazebo."),
+        DeclareLaunchArgument("rviz", default_value="true", description="Mở RViz (rviz.launch.py)."),
         DeclareLaunchArgument("params", default_value=os.path.join(pkg, "config", "mission.yaml")),
         DeclareLaunchArgument("track_scale", default_value="3.2",
                               description="χ: giãn vết bánh bù trượt khi rẽ (đo trên Gazebo: 3,2)."),
@@ -49,6 +52,9 @@ def generate_launch_description():
                               "z": "0.2", "use_mavros": "True", "morph_node": "true",
                               "ground_fold_assist": "roll",
                               "track_scale": LaunchConfiguration("track_scale")}.items()),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(os.path.join(pkg, "launch", "rviz.launch.py")),
+            condition=IfCondition(LaunchConfiguration("rviz"))),
         TimerAction(period=LaunchConfiguration("mission_delay"), actions=[Node(
             package="atmo_control", executable="atmo_mission", namespace="atmo", output="screen",
             # Đồng hồ thực, không dùng use_sim_time: /clock của Gazebo tới 1 kHz, quá tải Python

@@ -14,6 +14,9 @@ MPC của báo cáo (MATLAB) chưa được chuyển sang: cần bộ giải QP 
 
 ## 1. Chạy
 
+Hướng dẫn từng bước (mở mấy terminal, gõ gì ở đâu, thấy gì là đúng, lỗi hay gặp):
+[HUONG_DAN_CHAY.md](HUONG_DAN_CHAY.md). Phần dưới đây là tóm tắt.
+
 ### Trọn nhiệm vụ trên Gazebo + SITL
 
 ```bash
@@ -26,7 +29,7 @@ ros2 launch atmo_control sim_mission.launch.py controller:=rbf_smc gui:=false
 `controller` là một trong `pid`, `smc`, `adrc`, `rbf_adrc`, `fuzzy_adrc`, `fuzzy_smc`, `rbf_smc`.
 
 Launch tự chép `lua/atmo_passthrough.lua` vào `./scripts/`, mở Gazebo + robot + SITL +
-MAVROS + `atmo_morph_drive`, rồi sau 5 s chạy node `atmo_mission`. Node tự chờ EKF, tự
+MAVROS + `atmo_morph_drive`, mở RViz (`rviz:=false` để tắt), rồi sau 5 s chạy node `atmo_mission`. Node tự chờ EKF, tự
 chạy hết kịch bản và tự dừng; log lưu ở `~/AtmoLogs/<bộ điều khiển>_<thời gian>/`.
 
 Kịch bản mặc định (`config/mission.yaml`, thu nhỏ từ bảng 4.9 cho vừa đường băng Gazebo):
@@ -89,9 +92,10 @@ src/atmo_control/
 │   ├── pid/  smc/  adrc/  rbf_adrc/  fuzzy_adrc/  fuzzy_smc/  rbf_smc/
 │   │                           mỗi thư mục một controller.py: chỉ luật điều khiển
 │   ├── registry.py             tên → lớp bộ điều khiển
-│   └── tools/                  offline_sim.py, plot_log.py
+│   └── tools/                  offline_sim.py, plot_log.py, viz_node.py (RViz), kill_sim.py
 ├── config/mission.yaml         tham số node (kịch bản, motor, an toàn)
-├── launch/sim_mission.launch.py
+├── launch/                    sim_mission.launch.py, rviz.launch.py
+├── rviz/atmo_sim.rviz
 ├── lua/atmo_passthrough.lua    chạy trong ArduPilot: RC override CH9..12 → SERVO1..4
 └── test/
 ```
@@ -270,10 +274,25 @@ nhiễu lớn nên η đặt bằng một nửa SMC gốc.
 [e_x; e_y] = R(−ψ)[X_r − X; Y_r − Y],   e_ψ = ψ_r − ψ
 v_cmd = v_r cos e_ψ + k_x e_x + k_ix ∫e_x
 ω_cmd = ω_r + v_r (k_y e_y + k_ψ sin e_ψ) + k_iy ∫e_y
-ω_L,R = (v_cmd ∓ ω_cmd χ l_b(φ)) / R_w,     l_b(φ) = a + (b + R_w) cos φ
+ω_out = ω_cmd + k_r (ω_cmd − r) + k_ir ∫(ω_cmd − r)          ← vòng trong, r: gyro (IMU)
+ω_L,R = (v_cmd ∓ ω_out χ l_b(φ)) / R_w,     l_b(φ) = a + (b + R_w) cos φ
 ```
-k_x = 2, k_ix = 1, k_y = 6, k_ψ = 4, k_iy = 4, tích phân chặn ±0,05 m·s. Đổi ra tốc độ bánh
-(kèm χ) do `atmo_morph_drive` làm, tham số `track_scale`.
+k_x = 2, k_ix = 1, k_y = 6, k_ψ = 4, k_iy = 2 (báo cáo: 4), tích phân chặn ±0,05 m·s;
+vòng trong k_r = 1, k_ir = 2, tích phân chặn ±0,5 rad. Đổi ra tốc độ bánh (kèm χ) do
+`atmo_morph_drive` làm, tham số `track_scale`.
+
+**Vòng trong tốc độ quay** (thêm so với báo cáo). Nhận dạng từ log Gazebo: robot quay theo
+lệnh ω như khâu quán tính bậc 1, τ ≈ 0,3–0,4 s, độ lợi ≈ 0,95, thay đổi theo ma sát.
+Chỉ có vòng Kanayama thì phải đợi sai số vị trí tích lũy mới sửa, nên robot lượn sóng quanh
+vòng tròn (lệch ngang dao động ±30 mm, chu kỳ 6–8 s); k_iy = 4 làm dao động nặng thêm.
+Vòng trong so ω lệnh với gyro và bù ngay phần thiếu/thừa.
+
+| Vòng tròn R = 1 m, lệch ngang RMS | Kanayama (báo cáo) | + vòng trong |
+|---|---|---|
+| Offline, τ = 0,2–0,5 s, độ lợi 0,75–1,15, nhiễu gyro | 22,5 (xấu nhất 46) mm | 4,0 (xấu nhất 6,8) mm |
+| Gazebo + SITL | 36,6–46,0 mm | 10,5–11,1 mm |
+
+Phần còn lại trên SITL (~1 cm, trải đều cả vòng) cỡ nhiễu vị trí ước lượng của EKF.
 
 χ bù trượt ngang khi rẽ kiểu skid-steer (ở φ = 90° vết bánh 0,1 m hẹp hơn chiều dài cơ sở
 0,14 m). Đo trên Gazebo: ω lệnh / ω thực = **3,2** (báo cáo dùng 4,4 với mô hình ma sát
@@ -326,6 +345,8 @@ Nhận xét:
 - RBF-SMC tốt nhất ở cả SITL lẫn offline có nhiễu; fuzzy-ADRC và ADRC theo sau.
 - SMC/fuzzy-SMC tốt trên SITL nhưng kém hẳn khi có sai lệch mô hình lớn (offline): không
   có tích phân hay ước lượng nhiễu.
+- Cột chạy đất trong bảng là trước khi có vòng trong tốc độ quay (mục 7). Có vòng trong:
+  chạy thẳng 0,1 mm, vòng tròn 10,5 (PID) / 11,1 (RBF-SMC) mm RMS.
 - Trước khi đặt χ = 3,2, vòng tròn chạy đất lệch ngang RMS 283 mm (robot quay chậm gấp
   3,2 lần lệnh do bánh trượt ngang).
 

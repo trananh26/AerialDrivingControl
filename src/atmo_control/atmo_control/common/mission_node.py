@@ -16,6 +16,8 @@ phần còn lại: máy trạng thái, quỹ đạo, phân bổ theo φ, bám m�
   gập, bánh     : phi_ref, cmd_vel → atmo_morph_drive (gói atmo_robot)
   trạng thái    : /mavros/local_position/{pose,velocity_local} (ENU), /mavros/imu/data,
                   phi (φ đo, từ atmo_morph_drive; joint_states của Gazebo tới 1 kHz, quá tải Python)
+  cho RViz      : planned_path (quỹ đạo dự định của pha hiện tại), reference (điểm tham chiếu),
+                  mission_phase — hệ "map" của MAVROS; xem tools/viz_node.py
 """
 from __future__ import annotations
 
@@ -28,11 +30,12 @@ from datetime import datetime
 import numpy as np
 import rclpy
 from geometry_msgs.msg import PoseStamped, Twist, TwistStamped
+from nav_msgs.msg import Path
 from mavros_msgs.msg import OverrideRCIn, State
 from mavros_msgs.srv import CommandBool, CommandLong, MessageInterval, SetMode
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from rclpy.signals import SignalHandlerOptions
 from sensor_msgs.msg import Imu
 from std_msgs.msg import Bool, Float64, String
@@ -131,7 +134,10 @@ class AtmoMission(Node):
         self.pub_phi = self.create_publisher(Float64, "phi_ref", 10)
         self.pub_cmd = self.create_publisher(Twist, "cmd_vel", 10)
         self.pub_contact = self.create_publisher(Bool, "ground_contact", 10)
-        self.pub_phase = self.create_publisher(String, "mission_phase", 10)
+        latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self.pub_phase = self.create_publisher(String, "mission_phase", latched)
+        self.pub_plan = self.create_publisher(Path, "planned_path", latched)
+        self.pub_ref = self.create_publisher(PoseStamped, "reference", 10)
         self.cli_arm = self.create_client(CommandBool, f"{mav}/cmd/arming")
         self.cli_mode = self.create_client(SetMode, f"{mav}/set_mode")
         self.cli_cmd = self.create_client(CommandLong, f"{mav}/cmd/command")
@@ -154,6 +160,7 @@ class AtmoMission(Node):
         self.t0 = self.now()
         self.dt = 1.0 / self.rate
         self._dbg = p("debug_timing", False).value
+        self._n_step = 0
         self._w_last = time.perf_counter()
         self.create_timer(self.dt, self.step)
         self.get_logger().info(f"Bộ điều khiển bay: {self.ctrl_name}; kịch bản: chạy {self.drive1_len} m"
@@ -167,6 +174,44 @@ class AtmoMission(Node):
         self.get_logger().info(f"[{self.phase} → {ph}] {msg}")
         self.phase, self.t_phase = ph, self.now()
         self.pub_phase.publish(String(data=ph))
+
+    def pose_msg(self, x, y, z, yaw=0.0, stamp=None):
+        m = PoseStamped()
+        m.header.frame_id = "map"
+        if stamp is not None:
+            m.header.stamp = stamp
+        m.pose.position.x, m.pose.position.y, m.pose.position.z = float(x), float(y), float(z)
+        m.pose.orientation.z, m.pose.orientation.w = math.sin(yaw / 2), math.cos(yaw / 2)
+        return m
+
+    def publish_plan(self, pts):
+        """pts: các điểm (x, y, z[, yaw]) của quỹ đạo dự định → planned_path (RViz)."""
+        path = Path()
+        path.header.frame_id = "map"
+        path.header.stamp = self.get_clock().now().to_msg()
+        path.poses = [self.pose_msg(*p) for p in pts]
+        self.pub_plan.publish(path)
+
+    def plan_ground(self):
+        """Tích phân lịch tốc độ (v_r, ω_r) từ tham chiếu hiện tại của bộ bám → đường chạy dự định."""
+        x, y, yaw = self.tracker.ref
+        z = self.z_ground + ground_height(PHI_DRIVE)      # tâm thân khi đứng trên bánh
+        pts, dt = [(x, y, z, yaw)], 0.05
+        for k in range(int(self.prof.T / dt) + 1):
+            v, w = self.prof(k * dt)
+            x, y, yaw = x + dt * v * math.cos(yaw), y + dt * v * math.sin(yaw), yaw + dt * w
+            if k % 4 == 0:
+                pts.append((x, y, z, yaw))
+        self.publish_plan(pts)
+
+    def publish_ref(self):
+        if self.phase == Ph.FLY and self.ref is not None:
+            p, yaw = self.ref.p, self.yaw_ref
+        elif self.phase in (Ph.DRIVE1, Ph.DRIVE2):
+            p, yaw = [*self.tracker.ref[:2], self.z_ground + ground_height(PHI_DRIVE)], self.tracker.ref[2]
+        else:
+            return
+        self.pub_ref.publish(self.pose_msg(*p, yaw, self.get_clock().now().to_msg()))
 
     def in_phase(self):
         return self.now() - self.t_phase
@@ -292,6 +337,9 @@ class AtmoMission(Node):
         getattr(self, "ph_" + ph.lower())()
         if ph not in (Ph.DONE, Ph.ABORT):
             self.log()
+            if self._n_step % 5 == 0:          # 20 Hz cho RViz
+                self.publish_ref()
+        self._n_step += 1
 
     def airborne(self):
         return self.pos is not None and self.phi is not None and \
@@ -317,6 +365,7 @@ class AtmoMission(Node):
         if self.drive1_len > 0:
             self.tracker.reset(self.pos[0], self.pos[1], rot_to_euler(self.R)[2])
             self.prof = SpeedProfile(self.drive1_len, self.drive_speed, self.drive_accel)
+            self.plan_ground()
             self.goto(Ph.DRIVE1, f"chạy thẳng {self.drive1_len} m")
         else:
             self.goto(Ph.UNFOLD)
@@ -324,7 +373,8 @@ class AtmoMission(Node):
     def drive_step(self):
         v_r, w_r = self.prof(self.in_phase())
         yaw = rot_to_euler(self.R)[2]
-        v, w = self.tracker.update(self.pos[0], self.pos[1], yaw, v_r, w_r, self.dt)
+        v, w = self.tracker.update(self.pos[0], self.pos[1], yaw, v_r, w_r, self.dt,
+                                   r_meas=float(self.omega[2]))   # gyro: vòng trong tốc độ quay
         self.drive_cmd(v, w)
         return self.in_phase() > self.prof.T + 1.0
 
@@ -385,6 +435,7 @@ class AtmoMission(Node):
         z_low = self.z_ground + ground_height(self.phi_land) - self.touch_margin
         segs += [Quintic(top, [top[0], top[1], z_low], self.descent_time)]
         self.traj = Sequence(segs)
+        self.publish_plan([self.traj(t)[0] for t in np.arange(0.0, self.traj.T, 0.1)])
         self.yaw_ref = rot_to_euler(self.R)[2]
         self.ref = Reference(p0, np.zeros(3), np.zeros(3), self.yaw_ref)
         self.folded_for_landing = False
@@ -443,6 +494,7 @@ class AtmoMission(Node):
                 self.tracker.reset(self.pos[0], self.pos[1], rot_to_euler(self.R)[2])
                 L = 2 * math.pi * abs(self.circle_r) * self.circle_laps
                 self.prof = SpeedProfile(L, self.drive_speed, self.drive_accel, self.circle_r)
+                self.plan_ground()
                 self.goto(Ph.DRIVE2, f"chạy vòng tròn R = {self.circle_r} m")
             else:
                 self.goto(Ph.DONE)

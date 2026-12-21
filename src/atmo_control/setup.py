@@ -14,6 +14,7 @@ setup(
         ('share/' + package_name + '/launch', glob('launch/*.py')),
         ('share/' + package_name + '/config', glob('config/*')),
         ('share/' + package_name + '/lua', glob('lua/*.lua')),
+        ('share/' + package_name + '/rviz', glob('rviz/*.rviz')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -27,6 +28,8 @@ setup(
             'atmo_mission = atmo_control.common.mission_node:main',
             'offline_sim = atmo_control.tools.offline_sim:main',
             'plot_log = atmo_control.tools.plot_log:main',
+            'atmo_viz = atmo_control.tools.viz_node:main',
+            'kill_sim = atmo_control.tools.kill_sim:main',
         ],
     },
 )

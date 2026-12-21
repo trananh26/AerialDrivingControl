@@ -124,6 +124,8 @@ source ~/AerialDrivingControl/install/setup.bash
 
 ## 8. Chạy mô phỏng
 
+Hướng dẫn chi tiết từng bước: [HUONG_DAN_CHAY.md](HUONG_DAN_CHAY.md).
+
 | Muốn | Lệnh | Hướng dẫn chi tiết |
 |---|---|---|
 | Robot trong Gazebo, tự điều khiển tay (gập, chạy, bay bằng ArduPilot) | `ros2 launch atmo_robot atmo_runway.launch.py` | [atmo_robot.md](atmo_robot.md) |
