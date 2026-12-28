@@ -4,23 +4,23 @@
   <model name="atmo_with_ardupilot">
     <include merge="true">
       <uri>model://atmo</uri>
-      <name>atmo</name>
     </include>
-
-    <plugin filename="gz-sim-joint-state-publisher-system"
-      name="gz::sim::systems::JointStatePublisher"/>
-    <plugin filename="gz-sim-odometry-publisher-system"
-      name="gz::sim::systems::OdometryPublisher">
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher" />
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
       <odom_frame>odom</odom_frame>
       <robot_base_frame>base_link</robot_base_frame>
       <dimensions>3</dimensions>
     </plugin>
-
     <!-- Cánh: 2 lá LiftDrag/cánh, area=0.0012058 cho k̄_T = 13.0 N ở 838.0 rad/s; cda=0.5525 cho k̄_M = 0.013 m -->
     <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
-      <a0>0.3</a0><alpha_stall>1.4</alpha_stall>
-      <cla>4.25</cla><cda>0.5525</cda><cma>0.0</cma>
-      <cla_stall>-0.025</cla_stall><cda_stall>0.0</cda_stall><cma_stall>0.0</cma_stall>
+      <a0>0.3</a0>
+      <alpha_stall>1.4</alpha_stall>
+      <cla>4.25</cla>
+      <cda>0.5525</cda>
+      <cma>0.0</cma>
+      <cla_stall>-0.025</cla_stall>
+      <cda_stall>0.0</cda_stall>
+      <cma_stall>0.0</cma_stall>
       <area>0.00120582</area>
       <air_density>1.2041</air_density>
       <cp>0.1 0 0</cp>
@@ -29,9 +29,14 @@
       <link_name>rotor_1</link_name>
     </plugin>
     <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
-      <a0>0.3</a0><alpha_stall>1.4</alpha_stall>
-      <cla>4.25</cla><cda>0.5525</cda><cma>0.0</cma>
-      <cla_stall>-0.025</cla_stall><cda_stall>0.0</cda_stall><cma_stall>0.0</cma_stall>
+      <a0>0.3</a0>
+      <alpha_stall>1.4</alpha_stall>
+      <cla>4.25</cla>
+      <cda>0.5525</cda>
+      <cma>0.0</cma>
+      <cla_stall>-0.025</cla_stall>
+      <cda_stall>0.0</cda_stall>
+      <cma_stall>0.0</cma_stall>
       <area>0.00120582</area>
       <air_density>1.2041</air_density>
       <cp>-0.1 0 0</cp>
@@ -40,9 +45,14 @@
       <link_name>rotor_1</link_name>
     </plugin>
     <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
-      <a0>0.3</a0><alpha_stall>1.4</alpha_stall>
-      <cla>4.25</cla><cda>0.5525</cda><cma>0.0</cma>
-      <cla_stall>-0.025</cla_stall><cda_stall>0.0</cda_stall><cma_stall>0.0</cma_stall>
+      <a0>0.3</a0>
+      <alpha_stall>1.4</alpha_stall>
+      <cla>4.25</cla>
+      <cda>0.5525</cda>
+      <cma>0.0</cma>
+      <cla_stall>-0.025</cla_stall>
+      <cda_stall>0.0</cda_stall>
+      <cma_stall>0.0</cma_stall>
       <area>0.00120582</area>
       <air_density>1.2041</air_density>
       <cp>0.1 0 0</cp>
@@ -51,9 +61,14 @@
       <link_name>rotor_2</link_name>
     </plugin>
     <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
-      <a0>0.3</a0><alpha_stall>1.4</alpha_stall>
-      <cla>4.25</cla><cda>0.5525</cda><cma>0.0</cma>
-      <cla_stall>-0.025</cla_stall><cda_stall>0.0</cda_stall><cma_stall>0.0</cma_stall>
+      <a0>0.3</a0>
+      <alpha_stall>1.4</alpha_stall>
+      <cla>4.25</cla>
+      <cda>0.5525</cda>
+      <cma>0.0</cma>
+      <cla_stall>-0.025</cla_stall>
+      <cda_stall>0.0</cda_stall>
+      <cma_stall>0.0</cma_stall>
       <area>0.00120582</area>
       <air_density>1.2041</air_density>
       <cp>-0.1 0 0</cp>
@@ -62,9 +77,14 @@
       <link_name>rotor_2</link_name>
     </plugin>
     <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
-      <a0>0.3</a0><alpha_stall>1.4</alpha_stall>
-      <cla>4.25</cla><cda>0.5525</cda><cma>0.0</cma>
-      <cla_stall>-0.025</cla_stall><cda_stall>0.0</cda_stall><cma_stall>0.0</cma_stall>
+      <a0>0.3</a0>
+      <alpha_stall>1.4</alpha_stall>
+      <cla>4.25</cla>
+      <cda>0.5525</cda>
+      <cma>0.0</cma>
+      <cla_stall>-0.025</cla_stall>
+      <cda_stall>0.0</cda_stall>
+      <cma_stall>0.0</cma_stall>
       <area>0.00120582</area>
       <air_density>1.2041</air_density>
       <cp>0.1 0 0</cp>
@@ -73,9 +93,14 @@
       <link_name>rotor_3</link_name>
     </plugin>
     <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
-      <a0>0.3</a0><alpha_stall>1.4</alpha_stall>
-      <cla>4.25</cla><cda>0.5525</cda><cma>0.0</cma>
-      <cla_stall>-0.025</cla_stall><cda_stall>0.0</cda_stall><cma_stall>0.0</cma_stall>
+      <a0>0.3</a0>
+      <alpha_stall>1.4</alpha_stall>
+      <cla>4.25</cla>
+      <cda>0.5525</cda>
+      <cma>0.0</cma>
+      <cla_stall>-0.025</cla_stall>
+      <cda_stall>0.0</cda_stall>
+      <cma_stall>0.0</cma_stall>
       <area>0.00120582</area>
       <air_density>1.2041</air_density>
       <cp>-0.1 0 0</cp>
@@ -84,9 +109,14 @@
       <link_name>rotor_3</link_name>
     </plugin>
     <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
-      <a0>0.3</a0><alpha_stall>1.4</alpha_stall>
-      <cla>4.25</cla><cda>0.5525</cda><cma>0.0</cma>
-      <cla_stall>-0.025</cla_stall><cda_stall>0.0</cda_stall><cma_stall>0.0</cma_stall>
+      <a0>0.3</a0>
+      <alpha_stall>1.4</alpha_stall>
+      <cla>4.25</cla>
+      <cda>0.5525</cda>
+      <cma>0.0</cma>
+      <cla_stall>-0.025</cla_stall>
+      <cda_stall>0.0</cda_stall>
+      <cma_stall>0.0</cma_stall>
       <area>0.00120582</area>
       <air_density>1.2041</air_density>
       <cp>0.1 0 0</cp>
@@ -95,9 +125,14 @@
       <link_name>rotor_4</link_name>
     </plugin>
     <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
-      <a0>0.3</a0><alpha_stall>1.4</alpha_stall>
-      <cla>4.25</cla><cda>0.5525</cda><cma>0.0</cma>
-      <cla_stall>-0.025</cla_stall><cda_stall>0.0</cda_stall><cma_stall>0.0</cma_stall>
+      <a0>0.3</a0>
+      <alpha_stall>1.4</alpha_stall>
+      <cla>4.25</cla>
+      <cda>0.5525</cda>
+      <cma>0.0</cma>
+      <cla_stall>-0.025</cla_stall>
+      <cda_stall>0.0</cda_stall>
+      <cma_stall>0.0</cma_stall>
       <area>0.00120582</area>
       <air_density>1.2041</air_density>
       <cp>-0.1 0 0</cp>
@@ -105,7 +140,6 @@
       <upward>0 0 1</upward>
       <link_name>rotor_4</link_name>
     </plugin>
-
     <plugin name="ArduPilotPlugin" filename="ArduPilotPlugin">
       <fdm_addr>127.0.0.1</fdm_addr>
       <fdm_port_in>9002</fdm_port_in>

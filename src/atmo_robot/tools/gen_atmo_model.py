@@ -6,11 +6,13 @@ và tài liệu "Mô hình hóa robot bay–chạy"). Sửa P rồi chạy lại
 
     python3 src/atmo_robot/tools/gen_atmo_model.py
 
-Script ghi đè:
-    models/atmo/model.sdf                 thân, 2 tay gập, 4 bánh, 4 cánh, cảm biến,
-                                          servo gập và motor bánh
-    models/atmo_with_ardupilot/model.sdf  + LiftDrag cho 4 cánh + ArduPilotPlugin
+Script ghi đè (3 tầng như x500_base → x500 → x500_with_ardupilot):
+    models/atmo_base/model.sdf            thân, 2 tay gập, 4 bánh, 4 cánh, cảm biến
+    models/atmo/model.sdf                 <include> atmo_base + servo gập + motor bánh
+    models/atmo_with_ardupilot/model.sdf  <include> atmo + LiftDrag + ArduPilotPlugin
+    models/*/model.config                khai báo để model:// resolve
     models/atmo/meshes/*.stl              vành bánh, vành răng, đai Ω (hình hiển thị)
+    urdf/atmo.urdf                       URDF cho RViz/MATLAB (suy ra từ atmo_base)
 
 Hệ trục (giống tài liệu và trang 3D): x trước, y trái, z lên, gốc O ở tâm thân,
 ngang trục khớp. Tay s (+1 trái, -1 phải) quay quanh trục x tại y = s·a với
@@ -121,11 +123,12 @@ def write_stl(path, tris):
 
 
 def ring_tris(ro, ri, h, n=96):
+    """Tam giác của vành trụ rỗng (bán kính ngoài ro, trong ri, cao h), cả hai mặt."""
     tris = []
     for k in range(n):
         t0, t1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
         c0, s0, c1, s1 = math.cos(t0), math.sin(t0), math.cos(t1), math.sin(t1)
-        for r, z in ((ro, None), (ri, None)):
+        for r in (ro, ri):
             a, b = (r * c0, r * s0, -h / 2), (r * c1, r * s1, -h / 2)
             c, d = (r * c1, r * s1, h / 2), (r * c0, r * s0, h / 2)
             tris += [(a, b, c), (a, c, d)]
@@ -197,23 +200,9 @@ def inertial(m, I, pose=(0, 0, 0)):
 
 
 SENSORS = """
-      <sensor name="air_pressure_sensor" type="air_pressure">
-        <gz_frame_id>base_link</gz_frame_id>
-        <always_on>1</always_on>
-        <update_rate>50</update_rate>
-        <air_pressure><pressure><noise type="gaussian"><mean>0</mean><stddev>3</stddev></noise></pressure></air_pressure>
-      </sensor>
-      <sensor name="magnetometer_sensor" type="magnetometer">
-        <gz_frame_id>base_link</gz_frame_id>
-        <always_on>1</always_on>
-        <update_rate>100</update_rate>
-        <magnetometer>
-          <x><noise type="gaussian"><stddev>0.0001</stddev></noise></x>
-          <y><noise type="gaussian"><stddev>0.0001</stddev></noise></y>
-          <z><noise type="gaussian"><stddev>0.0001</stddev></noise></z>
-        </magnetometer>
-      </sensor>
-      <!-- IMU xoay 180° quanh x: ArduPilot cần hệ z-xuống (xem doc/GHI_CHU_MO_HINH_GAZEBO.md, mục 1) -->
+      <!-- IMU xoay 180° quanh x: ArduPilot cần hệ z-xuống (xem doc/GHI_CHU_MO_HINH_GAZEBO.md, mục 1).
+           Chỉ IMU là bắt buộc: ArduPilotPlugin đọc base_link::imu_sensor (imuName) và đăng ký
+           topic IMU; air_pressure/magnetometer/navsat không được plugin hay bridge dùng. -->
       <sensor name="imu_sensor" type="imu">
         <gz_frame_id>base_link</gz_frame_id>
         <pose degrees="true">0 0 0 180 0 0</pose>
@@ -221,21 +210,16 @@ SENSORS = """
         <update_rate>250</update_rate>
         <imu>
           <angular_velocity>
-            <x><noise type="gaussian"><mean>0</mean><stddev>0.0008726646</stddev></noise></x>
-            <y><noise type="gaussian"><mean>0</mean><stddev>0.0008726646</stddev></noise></y>
-            <z><noise type="gaussian"><mean>0</mean><stddev>0.0008726646</stddev></noise></z>
+            <x><noise type="gaussian"><stddev>0.0008726646</stddev></noise></x>
+            <y><noise type="gaussian"><stddev>0.0008726646</stddev></noise></y>
+            <z><noise type="gaussian"><stddev>0.0008726646</stddev></noise></z>
           </angular_velocity>
           <linear_acceleration>
-            <x><noise type="gaussian"><mean>0</mean><stddev>0.00637</stddev></noise></x>
-            <y><noise type="gaussian"><mean>0</mean><stddev>0.00637</stddev></noise></y>
-            <z><noise type="gaussian"><mean>0</mean><stddev>0.00686</stddev></noise></z>
+            <x><noise type="gaussian"><stddev>0.00637</stddev></noise></x>
+            <y><noise type="gaussian"><stddev>0.00637</stddev></noise></y>
+            <z><noise type="gaussian"><stddev>0.00686</stddev></noise></z>
           </linear_acceleration>
         </imu>
-      </sensor>
-      <sensor name="navsat_sensor" type="navsat">
-        <gz_frame_id>base_link</gz_frame_id>
-        <always_on>1</always_on>
-        <update_rate>30</update_rate>
       </sensor>
 """
 
@@ -247,18 +231,10 @@ def base_link():
     s += inertial(P["m_base"], P["I_base"])
     s += vis("body", box(L, W, H), "body")
     s += vis("battery", box(0.075, 0.038, 0.045), "bat", (0.010, 0, H / 2 + 0.0225, 0, 0, 0))
-    s += vis("fc_esc", box(0.036, 0.036, 0.020), "bat", (-0.070, 0, H / 2 + 0.010, 0, 0, 0))
-    s += vis("gps_mast", cyl(0.004, 0.070), "motor", (0.075, 0, H / 2 + 0.035, 0, 0, 0))
     s += vis("gps", cyl(0.018, 0.008), "bat", (0.075, 0, H / 2 + 0.072, 0, 0, 0))
     for sd in (+1, -1):
         s += vis(f"servo_{SIDE[sd]}", box(0.040, 0.020, 0.040), "servo",
                  (0, sd * (wB - 0.012), 0, 0, 0, 0))
-        for fx in (+1, -1):
-            x = fx * (c - 0.070)
-            s += vis(f"bracket_{SIDE[sd]}_{fx:+d}", box(0.016, a - wB, 0.020), "hinge",
-                     (x, sd * (wB + a) / 2, 0, 0, 0, 0))
-            s += vis(f"bearing_{SIDE[sd]}_{fx:+d}", cyl(0.012, 0.016), "hinge",
-                     (x, sd * a, 0, 0, math.pi / 2, 0))
     s += (f'      <collision name="body_collision"><geometry>{box(L, W, H)}</geometry>'
           f"<surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>"
           f"</collision>\n")
@@ -276,21 +252,9 @@ def arm(sd):
     s += vis("axle", cyl(0.005, 2 * (c - 0.055)), "hinge", (0, 0, 0, 0, math.pi / 2, 0))
     s += vis("plate", box(2 * xg, b, 0.003), "arm", (0, sd * (0.010 + b) / 2, -o, 0, 0, 0))
     for fx in (+1, -1):
-        hz = o + 0.0015 - 0.017
-        s += vis(f"rib_{fx:+d}", box(x2 - xg + 0.002, 0.003, hz), "arm",
-                 (fx * (xg - 0.002 + x2) / 2, sd * b, -(o + 0.0015 + 0.017) / 2, 0, 0, 0))
-        s += vis(f"tab_{fx:+d}", box(0.060, 0.016, 0.003), "arm",
-                 (fx * (c - 0.016), sd * b, -o, 0, 0, 0))
-        s += vis(f"lever_{fx:+d}", box(0.012, 0.024, o), "arm",
-                 (fx * (c - 0.085), sd * 0.012, -o / 2, 0, 0, 0))
-        # trụ giữa cố định + motor cánh 2306 (stator đứng yên trên tay)
-        s += vis(f"post_{fx:+d}", cyl(0.010, o - 0.014), "motor",
-                 (fx * c, sd * b, -(o + 0.014) / 2, 0, 0, 0))
-        s += vis(f"bearing_{fx:+d}", cyl(0.020, 0.007), "hinge",
-                 (fx * c, sd * b, -(hw + 0.0035), 0, 0, 0))
+        # motor cánh 2306 (stator đứng yên trên tay)
         s += vis(f"prop_motor_{fx:+d}", cyl(0.015, 0.018), "motor",
                  (fx * c, sd * b, -0.005, 0, 0, 0))
-        s += vis(f"idler_{fx:+d}", cyl(ri_g, 0.007), "motor", (fx * xi, sd * di, nb, 0, 0, 0))
     s += vis("wheel_motor", cyl(0.0125, 0.034), "dm", (0, sd * dm, 0.001, 0, 0, 0))
     s += vis("motor_pulley", cyl(rm_g, 0.007), "belt", (0, sd * dm, nb, 0, 0, 0))
     s += vis("belt", mesh(f"belt_{side}.stl"), "belt")
@@ -327,8 +291,9 @@ def cluster(i):
         r = 0.016 + L / 2
         s += vis(f"spoke_{k}", box(L, 0.004, 0.003), "rim",
                  (r * math.cos(t), r * math.sin(t), -(hw - 0.0015), 0, 0, t))
-    # Va chạm vành: vòng cầu bán kính w/2 (biên dạng lốp tròn). Hình trụ cho pháp
-    # tuyến sai ở mép khi vành nghiêng và làm cơ cấu gập tự hãm trên mặt đất.
+    # Va chạm vành: vòng cầu bán kính w/2 (biên dạng lốp tròn). Hình trụ/mesh lụa
+    # cho pháp tuyến sai ở mép khi vành nghiêng và làm cơ cấu gập tự hãm trên đất
+    # (kẹt ở φ ≈ 0.65 rad dù τ_servo = 3.43 N·m); vòng cầu cho tiếp xúc trơn.
     rt = hR / 2
     surf = (f"<surface><friction><ode><mu>{f(P['mu'])}</mu><mu2>{f(P['mu'])}</mu2>"
             f"</ode></friction></surface>")
@@ -415,16 +380,57 @@ HEADER = """<?xml version="1.0"?>
 """
 
 
-def model_sdf():
-    s = HEADER + '<sdf version="1.9">\n  <model name="atmo">\n    <self_collide>false</self_collide>\n'
+def indented(text, n=4):
+    """Thụt toàn bộ khối XML thêm n khoảng trắng (nội dung <include merge="true">)."""
+    pad = " " * n
+    return "".join(pad + line if line.strip() else line for line in text.splitlines(True))
+
+
+def pretty_sdf(sdf_text):
+    """In XML nhiều dòng, thụt lề 2 khoảng trắng. Giữ nguyên prolog (khai báo XML +
+    comment đầu file) và mọi comment bên trong; chỉ thay đổi khoảng trắng."""
+    import xml.etree.ElementTree as ET
+    head, body = sdf_text.split("<sdf", 1)
+    body = "<sdf" + body
+    parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
+    root = ET.fromstring(body, parser=parser)
+    ET.indent(root, space="  ")
+    return head + ET.tostring(root, encoding="unicode") + "\n"
+
+
+def model_base_sdf():
+    """Tầng cơ khí + cảm biến (tương đương x500_base): khâu, khớp, va chạm, IMU."""
+    s = HEADER + '<sdf version="1.9">\n  <model name="atmo_base">\n    <self_collide>false</self_collide>\n'
     s += base_link()
     for sd in (+1, -1):
         s += arm(sd)
     for i in CUM:
         s += cluster(i)
-    s += actuators()
     s += "  </model>\n</sdf>\n"
     return s
+
+
+def model_sdf():
+    """Tầng actuator (tương đương x500): <include> atmo_base + servo gập + motor bánh."""
+    s = HEADER + """<sdf version="1.9">
+  <model name="atmo">
+    <include merge="true">
+      <uri>model://atmo_base</uri>
+    </include>
+"""
+    s += indented(actuators(), 4)
+    s += "  </model>\n</sdf>\n"
+    return s
+
+
+MODEL_CONFIG = """<?xml version="1.0"?>
+<model>
+  <name>{name}</name>
+  <version>1.0</version>
+  <sdf version="1.9">model.sdf</sdf>
+  <description>{desc}</description>
+</model>
+"""
 
 
 def liftdrag(i, cp, fwd):
@@ -470,7 +476,6 @@ def with_ardupilot_sdf():
   <model name="atmo_with_ardupilot">
     <include merge="true">
       <uri>model://atmo</uri>
-      <name>atmo</name>
     </include>
 
     <plugin filename="gz-sim-joint-state-publisher-system"
@@ -620,14 +625,28 @@ def main():
     write_stl(os.path.join(md, "ring_gear.stl"), ring_tris(rp_g, rp_g - 0.006, 0.006, 72))
     for sd in (+1, -1):
         write_stl(os.path.join(md, f"belt_{SIDE[sd]}.stl"), belt_tris(sd))
-    with open(os.path.join(MODELS, "atmo", "model.sdf"), "w") as fp:
-        fp.write(model_sdf())
-    with open(os.path.join(MODELS, "atmo_with_ardupilot", "model.sdf"), "w") as fp:
-        fp.write(with_ardupilot_sdf())
+
+    # 3 tầng SDF: atmo_base (cơ khí) → atmo (actuator) → atmo_with_ardupilot (SITL)
+    layers = {
+        "atmo_base": (model_base_sdf(),
+                      "Robot bay–chạy biến hình: thân, tay gập, bánh, cánh, cảm biến (cơ khí thuần)."),
+        "atmo": (model_sdf(),
+                 "Robot bay–chạy biến hình: atmo_base + servo gập và motor bánh."),
+        "atmo_with_ardupilot": (with_ardupilot_sdf(),
+                                "Robot bay–chạy biến hình: atmo + LiftDrag và ArduPilotPlugin (SITL)."),
+    }
+    for name, (sdf_text, desc) in layers.items():
+        d = os.path.join(MODELS, name)
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "model.sdf"), "w") as fp:
+            fp.write(pretty_sdf(sdf_text))
+        with open(os.path.join(d, "model.config"), "w") as fp:
+            fp.write(MODEL_CONFIG.format(name=name, desc=desc))
+
     urdf_dir = os.path.join(os.path.dirname(MODELS), "urdf")
     os.makedirs(urdf_dir, exist_ok=True)
     with open(os.path.join(urdf_dir, "atmo.urdf"), "w") as fp:
-        fp.write(sdf_to_urdf(model_sdf()))
+        fp.write(sdf_to_urdf(model_base_sdf()))
     m = P["m_base"] + 2 * P["m_arm"] + 4 * P["m_rotor"]
     print(f"m = {m:.3f} kg, tấm tay {m_plate:.3f} kg, I_tấm = {I_plate}")
     print(f"LiftDrag area = {area:.5g} m², cda = {cda:.4g}")

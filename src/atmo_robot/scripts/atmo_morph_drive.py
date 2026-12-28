@@ -19,7 +19,7 @@ vi sai có vệt bánh phụ thuộc φ (mục 3.8):
 χ (track_scale) giãn vết bánh để bù trượt ngang khi rẽ kiểu skid-steer (báo cáo 4.1.12).
 
 Gập khi đứng trên bánh (tham số ground_fold_assist):
-  Đổi φ buộc điểm chạm trượt ngang. Với μ = 0,8 và bánh đứng yên, ma sát tĩnh hãm
+  Đổi φ buộc điểm chạm trượt ngang. Với μ = 0,5 và bánh đứng yên, ma sát tĩnh hãm
   cơ cấu ở ~45° (thử trên Gazebo: tăng servo lên 20 N·m hay đỡ ~100 % trọng lượng
   bằng lực đẩy đều không gỡ được). Lăn bánh tới–lui ±dither_speed thì gập trơn
   tru, robot chỉ xê dịch vài cm.
@@ -228,7 +228,7 @@ class MorphDrive(Node):
         self.Rw = p("Rw", 0.090).value
         self.phidot_max = p("phidot_max", math.pi / 4).value
         self.T_min = p("T_min", 0.5).value
-        self.track_scale = p("track_scale", 1.0).value       # χ
+        self.track_scale = p("track_scale", 3.2).value       # χ (Gazebo đo được 3,2)
 
     def _wal_speed(self, p):
         self.w_max = p("wheel_speed_max", 16.6).value      # rad/s ở bánh
@@ -240,8 +240,8 @@ class MorphDrive(Node):
         assist = p("ground_fold_assist", "roll").value
         self.use_roll = assist in ("roll", "both")
         self.use_thrust = assist in ("thrust", "both")
-        self.dither_speed = p("dither_speed", 2.0).value    # rad/s ở bánh
-        self.dither_freq = p("dither_freq", 1.0).value      # Hz
+        self.dither_speed = p("dither_speed", 4.0).value    # rad/s ở bánh
+        self.dither_freq = p("dither_freq", 2.0).value      # Hz
         self.settle_tol = p("settle_tol", 0.03).value       # rad
         self.settle_timeout = p("settle_timeout", 6.0).value  # s
         self.mg = p("mass", 2.022).value * G

@@ -19,9 +19,11 @@ Visualization Manager:
       Collision Enabled: false
     - Class: rviz_default_plugins/TF
       Name: TF
-      Enabled: false
+      Enabled: true
+      Marker Scale: 0.3
+      Show Names: true
   Global Options:
-    Fixed Frame: base_link
+    Fixed Frame: runway
     Background Color: 48; 48; 48
   Views:
     Current:

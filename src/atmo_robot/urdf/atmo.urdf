@@ -9,10 +9,10 @@
 <robot name="atmo">
   <material name="atmo_0"><color rgba="0.24 0.26 0.30 1"/></material>
   <material name="atmo_1"><color rgba="0.18 0.54 0.30 1"/></material>
-  <material name="atmo_2"><color rgba="0.54 0.57 0.61 1"/></material>
-  <material name="atmo_3"><color rgba="0.15 0.27 0.66 1"/></material>
-  <material name="atmo_4"><color rgba="0.75 0.54 0.18 1"/></material>
-  <material name="atmo_5"><color rgba="0.60 0.65 0.72 1"/></material>
+  <material name="atmo_2"><color rgba="0.15 0.27 0.66 1"/></material>
+  <material name="atmo_3"><color rgba="0.75 0.54 0.18 1"/></material>
+  <material name="atmo_4"><color rgba="0.60 0.65 0.72 1"/></material>
+  <material name="atmo_5"><color rgba="0.54 0.57 0.61 1"/></material>
   <material name="atmo_6"><color rgba="0.88 0.15 0.18 1"/></material>
   <material name="atmo_7"><color rgba="1.0 0.78 0.10 1"/></material>
   <material name="atmo_8"><color rgba="0.11 0.12 0.13 1"/></material>
@@ -24,40 +24,18 @@
   <link name="base_link">
     <visual name="body"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.28 0.129 0.06"/></geometry><material name="atmo_0"/></visual>
     <visual name="battery"><origin xyz="0.01 0 0.0525" rpy="0 0 0"/><geometry><box size="0.075 0.038 0.045"/></geometry><material name="atmo_1"/></visual>
-    <visual name="fc_esc"><origin xyz="-0.07 0 0.04" rpy="0 0 0"/><geometry><box size="0.036 0.036 0.02"/></geometry><material name="atmo_1"/></visual>
-    <visual name="gps_mast"><origin xyz="0.075 0 0.065" rpy="0 0 0"/><geometry><cylinder radius="0.004" length="0.07"/></geometry><material name="atmo_2"/></visual>
     <visual name="gps"><origin xyz="0.075 0 0.102" rpy="0 0 0"/><geometry><cylinder radius="0.018" length="0.008"/></geometry><material name="atmo_1"/></visual>
-    <visual name="servo_left"><origin xyz="0 0.0525 0" rpy="0 0 0"/><geometry><box size="0.04 0.02 0.04"/></geometry><material name="atmo_3"/></visual>
-    <visual name="bracket_left_+1"><origin xyz="0.07 0.08225 0" rpy="0 0 0"/><geometry><box size="0.016 0.0355 0.02"/></geometry><material name="atmo_4"/></visual>
-    <visual name="bearing_left_+1"><origin xyz="0.07 0.1 0" rpy="0 1.5708 0"/><geometry><cylinder radius="0.012" length="0.016"/></geometry><material name="atmo_4"/></visual>
-    <visual name="bracket_left_-1"><origin xyz="-0.07 0.08225 0" rpy="0 0 0"/><geometry><box size="0.016 0.0355 0.02"/></geometry><material name="atmo_4"/></visual>
-    <visual name="bearing_left_-1"><origin xyz="-0.07 0.1 0" rpy="0 1.5708 0"/><geometry><cylinder radius="0.012" length="0.016"/></geometry><material name="atmo_4"/></visual>
-    <visual name="servo_right"><origin xyz="0 -0.0525 0" rpy="0 0 0"/><geometry><box size="0.04 0.02 0.04"/></geometry><material name="atmo_3"/></visual>
-    <visual name="bracket_right_+1"><origin xyz="0.07 -0.08225 0" rpy="0 0 0"/><geometry><box size="0.016 0.0355 0.02"/></geometry><material name="atmo_4"/></visual>
-    <visual name="bearing_right_+1"><origin xyz="0.07 -0.1 0" rpy="0 1.5708 0"/><geometry><cylinder radius="0.012" length="0.016"/></geometry><material name="atmo_4"/></visual>
-    <visual name="bracket_right_-1"><origin xyz="-0.07 -0.08225 0" rpy="0 0 0"/><geometry><box size="0.016 0.0355 0.02"/></geometry><material name="atmo_4"/></visual>
-    <visual name="bearing_right_-1"><origin xyz="-0.07 -0.1 0" rpy="0 1.5708 0"/><geometry><cylinder radius="0.012" length="0.016"/></geometry><material name="atmo_4"/></visual>
+    <visual name="servo_left"><origin xyz="0 0.0525 0" rpy="0 0 0"/><geometry><box size="0.04 0.02 0.04"/></geometry><material name="atmo_2"/></visual>
+    <visual name="servo_right"><origin xyz="0 -0.0525 0" rpy="0 0 0"/><geometry><box size="0.04 0.02 0.04"/></geometry><material name="atmo_2"/></visual>
     <collision name="body_collision"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.28 0.129 0.06"/></geometry></collision>
   </link>
 
   <link name="arm_left">
     <inertial><origin xyz="0 0.09 0" rpy="0 0 0"/><mass value="0.315"/><inertia ixx="0.000332365" ixy="0" ixz="0" iyy="0.00440436" iyz="0" izz="0.00456556"/></inertial>
-    <visual name="axle"><origin xyz="0 0 0" rpy="0 1.5708 0"/><geometry><cylinder radius="0.005" length="0.17"/></geometry><material name="atmo_4"/></visual>
-    <visual name="plate"><origin xyz="0 0.05 -0.0275" rpy="0 0 0"/><geometry><box size="0.1196 0.09 0.003"/></geometry><material name="atmo_5"/></visual>
-    <visual name="rib_+1"><origin xyz="0.0779 0.09 -0.023" rpy="0 0 0"/><geometry><box size="0.0402 0.003 0.012"/></geometry><material name="atmo_5"/></visual>
-    <visual name="tab_+1"><origin xyz="0.124 0.09 -0.0275" rpy="0 0 0"/><geometry><box size="0.06 0.016 0.003"/></geometry><material name="atmo_5"/></visual>
-    <visual name="lever_+1"><origin xyz="0.055 0.012 -0.01375" rpy="0 0 0"/><geometry><box size="0.012 0.024 0.0275"/></geometry><material name="atmo_5"/></visual>
-    <visual name="post_+1"><origin xyz="0.14 0.09 -0.02075" rpy="0 0 0"/><geometry><cylinder radius="0.01" length="0.0135"/></geometry><material name="atmo_2"/></visual>
-    <visual name="bearing_+1"><origin xyz="0.14 0.09 -0.019" rpy="0 0 0"/><geometry><cylinder radius="0.02" length="0.007"/></geometry><material name="atmo_4"/></visual>
-    <visual name="prop_motor_+1"><origin xyz="0.14 0.09 -0.005" rpy="0 0 0"/><geometry><cylinder radius="0.015" length="0.018"/></geometry><material name="atmo_2"/></visual>
-    <visual name="idler_+1"><origin xyz="0.0143662 0.041893 -0.0205" rpy="0 0 0"/><geometry><cylinder radius="0.008" length="0.007"/></geometry><material name="atmo_2"/></visual>
-    <visual name="rib_-1"><origin xyz="-0.0779 0.09 -0.023" rpy="0 0 0"/><geometry><box size="0.0402 0.003 0.012"/></geometry><material name="atmo_5"/></visual>
-    <visual name="tab_-1"><origin xyz="-0.124 0.09 -0.0275" rpy="0 0 0"/><geometry><box size="0.06 0.016 0.003"/></geometry><material name="atmo_5"/></visual>
-    <visual name="lever_-1"><origin xyz="-0.055 0.012 -0.01375" rpy="0 0 0"/><geometry><box size="0.012 0.024 0.0275"/></geometry><material name="atmo_5"/></visual>
-    <visual name="post_-1"><origin xyz="-0.14 0.09 -0.02075" rpy="0 0 0"/><geometry><cylinder radius="0.01" length="0.0135"/></geometry><material name="atmo_2"/></visual>
-    <visual name="bearing_-1"><origin xyz="-0.14 0.09 -0.019" rpy="0 0 0"/><geometry><cylinder radius="0.02" length="0.007"/></geometry><material name="atmo_4"/></visual>
-    <visual name="prop_motor_-1"><origin xyz="-0.14 0.09 -0.005" rpy="0 0 0"/><geometry><cylinder radius="0.015" length="0.018"/></geometry><material name="atmo_2"/></visual>
-    <visual name="idler_-1"><origin xyz="-0.0143662 0.041893 -0.0205" rpy="0 0 0"/><geometry><cylinder radius="0.008" length="0.007"/></geometry><material name="atmo_2"/></visual>
+    <visual name="axle"><origin xyz="0 0 0" rpy="0 1.5708 0"/><geometry><cylinder radius="0.005" length="0.17"/></geometry><material name="atmo_3"/></visual>
+    <visual name="plate"><origin xyz="0 0.05 -0.0275" rpy="0 0 0"/><geometry><box size="0.1196 0.09 0.003"/></geometry><material name="atmo_4"/></visual>
+    <visual name="prop_motor_+1"><origin xyz="0.14 0.09 -0.005" rpy="0 0 0"/><geometry><cylinder radius="0.015" length="0.018"/></geometry><material name="atmo_5"/></visual>
+    <visual name="prop_motor_-1"><origin xyz="-0.14 0.09 -0.005" rpy="0 0 0"/><geometry><cylinder radius="0.015" length="0.018"/></geometry><material name="atmo_5"/></visual>
     <visual name="wheel_motor"><origin xyz="0 0.029893 0.001" rpy="0 0 0"/><geometry><cylinder radius="0.0125" length="0.034"/></geometry><material name="atmo_6"/></visual>
     <visual name="motor_pulley"><origin xyz="0 0.029893 -0.0205" rpy="0 0 0"/><geometry><cylinder radius="0.0063662" length="0.007"/></geometry><material name="atmo_7"/></visual>
     <visual name="belt"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://atmo_robot/models/atmo/meshes/belt_left.stl"/></geometry><material name="atmo_7"/></visual>
@@ -65,22 +43,10 @@
 
   <link name="arm_right">
     <inertial><origin xyz="0 -0.09 0" rpy="0 0 0"/><mass value="0.315"/><inertia ixx="0.000332365" ixy="0" ixz="0" iyy="0.00440436" iyz="0" izz="0.00456556"/></inertial>
-    <visual name="axle"><origin xyz="0 0 0" rpy="0 1.5708 0"/><geometry><cylinder radius="0.005" length="0.17"/></geometry><material name="atmo_4"/></visual>
-    <visual name="plate"><origin xyz="0 -0.05 -0.0275" rpy="0 0 0"/><geometry><box size="0.1196 0.09 0.003"/></geometry><material name="atmo_5"/></visual>
-    <visual name="rib_+1"><origin xyz="0.0779 -0.09 -0.023" rpy="0 0 0"/><geometry><box size="0.0402 0.003 0.012"/></geometry><material name="atmo_5"/></visual>
-    <visual name="tab_+1"><origin xyz="0.124 -0.09 -0.0275" rpy="0 0 0"/><geometry><box size="0.06 0.016 0.003"/></geometry><material name="atmo_5"/></visual>
-    <visual name="lever_+1"><origin xyz="0.055 -0.012 -0.01375" rpy="0 0 0"/><geometry><box size="0.012 0.024 0.0275"/></geometry><material name="atmo_5"/></visual>
-    <visual name="post_+1"><origin xyz="0.14 -0.09 -0.02075" rpy="0 0 0"/><geometry><cylinder radius="0.01" length="0.0135"/></geometry><material name="atmo_2"/></visual>
-    <visual name="bearing_+1"><origin xyz="0.14 -0.09 -0.019" rpy="0 0 0"/><geometry><cylinder radius="0.02" length="0.007"/></geometry><material name="atmo_4"/></visual>
-    <visual name="prop_motor_+1"><origin xyz="0.14 -0.09 -0.005" rpy="0 0 0"/><geometry><cylinder radius="0.015" length="0.018"/></geometry><material name="atmo_2"/></visual>
-    <visual name="idler_+1"><origin xyz="0.0143662 -0.041893 -0.0205" rpy="0 0 0"/><geometry><cylinder radius="0.008" length="0.007"/></geometry><material name="atmo_2"/></visual>
-    <visual name="rib_-1"><origin xyz="-0.0779 -0.09 -0.023" rpy="0 0 0"/><geometry><box size="0.0402 0.003 0.012"/></geometry><material name="atmo_5"/></visual>
-    <visual name="tab_-1"><origin xyz="-0.124 -0.09 -0.0275" rpy="0 0 0"/><geometry><box size="0.06 0.016 0.003"/></geometry><material name="atmo_5"/></visual>
-    <visual name="lever_-1"><origin xyz="-0.055 -0.012 -0.01375" rpy="0 0 0"/><geometry><box size="0.012 0.024 0.0275"/></geometry><material name="atmo_5"/></visual>
-    <visual name="post_-1"><origin xyz="-0.14 -0.09 -0.02075" rpy="0 0 0"/><geometry><cylinder radius="0.01" length="0.0135"/></geometry><material name="atmo_2"/></visual>
-    <visual name="bearing_-1"><origin xyz="-0.14 -0.09 -0.019" rpy="0 0 0"/><geometry><cylinder radius="0.02" length="0.007"/></geometry><material name="atmo_4"/></visual>
-    <visual name="prop_motor_-1"><origin xyz="-0.14 -0.09 -0.005" rpy="0 0 0"/><geometry><cylinder radius="0.015" length="0.018"/></geometry><material name="atmo_2"/></visual>
-    <visual name="idler_-1"><origin xyz="-0.0143662 -0.041893 -0.0205" rpy="0 0 0"/><geometry><cylinder radius="0.008" length="0.007"/></geometry><material name="atmo_2"/></visual>
+    <visual name="axle"><origin xyz="0 0 0" rpy="0 1.5708 0"/><geometry><cylinder radius="0.005" length="0.17"/></geometry><material name="atmo_3"/></visual>
+    <visual name="plate"><origin xyz="0 -0.05 -0.0275" rpy="0 0 0"/><geometry><box size="0.1196 0.09 0.003"/></geometry><material name="atmo_4"/></visual>
+    <visual name="prop_motor_+1"><origin xyz="0.14 -0.09 -0.005" rpy="0 0 0"/><geometry><cylinder radius="0.015" length="0.018"/></geometry><material name="atmo_5"/></visual>
+    <visual name="prop_motor_-1"><origin xyz="-0.14 -0.09 -0.005" rpy="0 0 0"/><geometry><cylinder radius="0.015" length="0.018"/></geometry><material name="atmo_5"/></visual>
     <visual name="wheel_motor"><origin xyz="0 -0.029893 0.001" rpy="0 0 0"/><geometry><cylinder radius="0.0125" length="0.034"/></geometry><material name="atmo_6"/></visual>
     <visual name="motor_pulley"><origin xyz="0 -0.029893 -0.0205" rpy="0 0 0"/><geometry><cylinder radius="0.0063662" length="0.007"/></geometry><material name="atmo_7"/></visual>
     <visual name="belt"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://atmo_robot/models/atmo/meshes/belt_right.stl"/></geometry><material name="atmo_7"/></visual>
@@ -133,7 +99,7 @@
 
   <link name="rotor_1">
     <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.008"/><inertia ixx="7.7e-06" ixy="0" ixz="0" iyy="7.7e-06" iyz="0" izz="1.5e-05"/></inertial>
-    <visual name="hub"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.009" length="0.01"/></geometry><material name="atmo_2"/></visual>
+    <visual name="hub"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.009" length="0.01"/></geometry><material name="atmo_5"/></visual>
     <visual name="blades"><origin xyz="0 0 0" rpy="0.2 0 0.785398"/><geometry><box size="0.1524 0.014 0.002"/></geometry><material name="atmo_9"/></visual>
   </link>
 
@@ -184,7 +150,7 @@
 
   <link name="rotor_2">
     <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.008"/><inertia ixx="7.7e-06" ixy="0" ixz="0" iyy="7.7e-06" iyz="0" izz="1.5e-05"/></inertial>
-    <visual name="hub"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.009" length="0.01"/></geometry><material name="atmo_2"/></visual>
+    <visual name="hub"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.009" length="0.01"/></geometry><material name="atmo_5"/></visual>
     <visual name="blades"><origin xyz="0 0 0" rpy="0.2 0 0.785398"/><geometry><box size="0.1524 0.014 0.002"/></geometry><material name="atmo_9"/></visual>
   </link>
 
@@ -235,7 +201,7 @@
 
   <link name="rotor_3">
     <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.008"/><inertia ixx="7.7e-06" ixy="0" ixz="0" iyy="7.7e-06" iyz="0" izz="1.5e-05"/></inertial>
-    <visual name="hub"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.009" length="0.01"/></geometry><material name="atmo_2"/></visual>
+    <visual name="hub"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.009" length="0.01"/></geometry><material name="atmo_5"/></visual>
     <visual name="blades"><origin xyz="0 0 0" rpy="-0.2 0 0.785398"/><geometry><box size="0.1524 0.014 0.002"/></geometry><material name="atmo_10"/></visual>
   </link>
 
@@ -286,7 +252,7 @@
 
   <link name="rotor_4">
     <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.008"/><inertia ixx="7.7e-06" ixy="0" ixz="0" iyy="7.7e-06" iyz="0" izz="1.5e-05"/></inertial>
-    <visual name="hub"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.009" length="0.01"/></geometry><material name="atmo_2"/></visual>
+    <visual name="hub"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.009" length="0.01"/></geometry><material name="atmo_5"/></visual>
     <visual name="blades"><origin xyz="0 0 0" rpy="-0.2 0 0.785398"/><geometry><box size="0.1524 0.014 0.002"/></geometry><material name="atmo_10"/></visual>
   </link>
 
