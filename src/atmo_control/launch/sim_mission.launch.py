@@ -46,15 +46,18 @@ def generate_launch_description():
         DeclareLaunchArgument("mission_delay", default_value="5.0",
                               description="Chờ (s) trước khi chạy node nhiệm vụ."),
         OpaqueFunction(function=copy_lua),
-        IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(runway),
-            launch_arguments={"use_gz_sim_gui": LaunchConfiguration("gui"), "phi0": "1.5708",
-                              "z": "0.2", "use_mavros": "True", "morph_node": "true",
-                              "ground_fold_assist": "roll",
-                              "track_scale": LaunchConfiguration("track_scale")}.items()),
+        # Đặt RViz TRƯỚC: launch_arguments của IncludeLaunchDescription ghi đè
+        # launch configuration toàn cục, nên rviz:=false truyền cho atmo_runway
+        # (bên dưới) sẽ làm include này bị bỏ qua nếu nó đứng sau.
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(pkg, "launch", "rviz.launch.py")),
             condition=IfCondition(LaunchConfiguration("rviz"))),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(runway),
+            launch_arguments={"use_gz_sim_gui": LaunchConfiguration("gui"), "phi0": "1.5708",
+                              "z": "0.18", "use_mavros": "True", "morph_node": "true",
+                              "ground_fold_assist": "roll", "rviz": "false",
+                              "track_scale": LaunchConfiguration("track_scale")}.items()),
         TimerAction(period=LaunchConfiguration("mission_delay"), actions=[Node(
             package="atmo_control", executable="atmo_mission", namespace="atmo", output="screen",
             # Đồng hồ thực, không dùng use_sim_time: /clock của Gazebo tới 1 kHz, quá tải Python

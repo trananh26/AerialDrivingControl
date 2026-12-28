@@ -20,9 +20,7 @@ import numpy as np
 
 from .allocation import AllocResult, allocate
 from .geometry import wrap_pi
-from .model import AtmoModel
-
-G = 9.81
+from .model import G, AtmoModel
 
 
 @dataclass

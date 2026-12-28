@@ -21,18 +21,16 @@ phần còn lại: máy trạng thái, quỹ đạo, phân bổ theo φ, bám m�
 """
 from __future__ import annotations
 
-import csv
 import math
 import os
 import time
-from datetime import datetime
 
 import numpy as np
 import rclpy
 from geometry_msgs.msg import PoseStamped, Twist, TwistStamped
-from nav_msgs.msg import Path
 from mavros_msgs.msg import OverrideRCIn, State
 from mavros_msgs.srv import CommandBool, CommandLong, MessageInterval, SetMode
+from nav_msgs.msg import Path
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
@@ -41,19 +39,19 @@ from sensor_msgs.msg import Imu
 from std_msgs.msg import Bool, Float64, String
 
 from ..registry import make_controller
-from .allocation import u_to_pwm
 from .flight import Reference, State as XState
 from .geometry import quat_to_rot, rot_to_euler
 from .ground_tracker import GroundTracker
+from .mission_log import MissionLog
 from .model import AtmoModel, ground_height
+from .rc_override import motor_override, release_override
 from .trajectory import Hold, Lemniscate, Quintic, Sequence, SpeedProfile
 
 PHI_DRIVE = math.pi / 2
-RC_FIRST, RC_SWITCH = 9, 13
-SW_ON, SW_OFF = 2000, 1000
-NOCHANGE = OverrideRCIn.CHAN_NOCHANGE
-RELEASE_HIGH = 65534          # trả kênh 9..18 về RC thật
 FORCE_DISARM = 21196.0
+
+STREAM_RATES = ((31, 100.0), (32, 50.0), (30, 50.0))   # ATTITUDE_QUATERNION, LOCAL_POSITION_NED, ATTITUDE
+VIZ_DIVIDER = 5                                       # phát tham chiếu 100/5 = 20 Hz cho RViz
 
 
 class Ph:
@@ -72,6 +70,8 @@ class Ph:
 
 GROUND_PHASES = {Ph.WAIT, Ph.DRIVE1, Ph.UNFOLD, Ph.ARM, Ph.LAND, Ph.FOLD, Ph.DRIVE2, Ph.DONE}
 MOTOR_PHASES = {Ph.ARM, Ph.SPINUP, Ph.FLY, Ph.LAND}
+END_PHASES = (Ph.DONE, Ph.ABORT)
+DRIVE_PHASES = (Ph.DRIVE1, Ph.DRIVE2)
 
 
 class AtmoMission(Node):
@@ -81,41 +81,58 @@ class AtmoMission(Node):
         self.ctrl_name = p("controller", "pid").value
         self.rate = p("rate", 100.0).value
         mav = p("mavros_ns", "/mavros").value.rstrip("/")
-        # Kịch bản (mặc định thu nhỏ từ bảng 4.9 cho đường băng Gazebo)
+        self._declare_scenario(p)
+        self._declare_limits(p)
+
+        self.model = AtmoModel(p("sdf", "").value or None)
+        self.ctrl = make_controller(self.ctrl_name, self.model)
+        self.tracker = GroundTracker()
+
+        self._init_state()
+        self._init_ros(mav)
+        self._init_mission()
+
+        self.dt = 1.0 / self.rate
+        self._dbg = p("debug_timing", False).value
+        self._w_last = time.perf_counter()
+        self.create_timer(self.dt, self.step)
+        self.get_logger().info(f"Bộ điều khiển bay: {self.ctrl_name}; kịch bản: chạy {self.drive1_len} m"
+                               f" → bay {self.path} ở {self.altitude} m → chạy vòng R = {self.circle_r} m")
+
+    # ── tham số ──
+    def _declare_scenario(self, p):
+        """Kịch bản (mặc định thu nhỏ từ bảng 4.9 cho đường băng Gazebo)."""
         self.drive1_len = p("drive1_length", 2.0).value          # m, 0 = bỏ
-        self.drive_speed = p("drive_speed", 0.5).value           # m/s
+        self.drive_speed = p("drive_speed", 0.2).value           # m/s
         self.drive_accel = p("drive_accel", 0.5).value           # m/s²
-        self.phi_takeoff = p("takeoff_phi", math.pi / 4).value
+        self.phi_takeoff = p("takeoff_phi", 0).value
         self.altitude = p("altitude", 2.0).value                 # m trên mặt đất
         self.climb_time = p("climb_time", 6.0).value
         self.path = p("flight_path", "eight").value              # eight | hover
         self.eight_size = p("eight_size", 1.5).value             # A = B (m)
         self.eight_time = p("eight_time", 20.0).value
         self.hover_time = p("hover_time", 8.0).value
-        self.phi_land = p("land_phi", 0.87).value
+        self.phi_land = p("land_phi", 0).value
         self.descent_time = p("descent_time", 10.0).value
         self.touch_margin = p("touch_margin", 0.15).value        # điểm ảo dưới mức chạm
         self.circle_r = p("drive2_radius", 1.0).value            # m, > 0 rẽ trái, 0 = bỏ
         self.circle_laps = p("drive2_laps", 1.0).value
+
+    def _declare_limits(self, p):
         self.spin_factor = p("spinup_factor", 1.15).value        # × u_hover(φ cất cánh)
         self.spin_ramp = p("spinup_ramp", 1.5).value
         self.land_ramp = p("land_ramp", 1.5).value
         self.kT_scale = p("kT_scale", 1.0).value
         self.pwm_min = p("pwm_min", 1100.0).value
         self.pwm_max = p("pwm_max", 1900.0).value
-        self.phidot_max = p("phidot_max", math.pi / 4).value
         self.tilt_abort = math.radians(p("tilt_abort_deg", 60.0).value)
         # SITL + Gazebo đôi khi đứng hình vài trăm ms (lockstep) khi bánh tiếp xúc nhiều;
         # vật lý cũng dừng nên không nguy hiểm. Robot thật có thể đặt nhỏ hơn.
         self.stale_timeout = p("stale_timeout", 1.0).value
         self.log_dir = os.path.expanduser(p("log_dir", "~/AtmoLogs").value)
-        urdf = p("urdf", "").value or None
 
-        self.model = AtmoModel(urdf)
-        self.ctrl = make_controller(self.ctrl_name, self.model)
-        self.tracker = GroundTracker()
-
-        # ── trạng thái đo ──
+    # ── trạng thái ──
+    def _init_state(self):
         self.fcu = State()
         self.pos = self.vel = None
         self.R = np.eye(3)
@@ -123,9 +140,13 @@ class AtmoMission(Node):
         self.phi = None
         self.t_pose = self.t_imu = -1e9
         self.max_gap = 0.0
+        self._t_streams = -1e9
+        self._phi_sent = None
+        self._t_phi_sent = -1e9
 
+    def _init_ros(self, mav):
         sd = qos_profile_sensor_data
-        self.create_subscription(State, f"{mav}/state", lambda m: setattr(self, "fcu", m), 10)
+        self.create_subscription(State, f"{mav}/state", self.on_state, 10)
         self.create_subscription(PoseStamped, f"{mav}/local_position/pose", self.on_pose, sd)
         self.create_subscription(TwistStamped, f"{mav}/local_position/velocity_local", self.on_vel, sd)
         self.create_subscription(Imu, f"{mav}/imu/data", self.on_imu, sd)
@@ -143,28 +164,24 @@ class AtmoMission(Node):
         self.cli_cmd = self.create_client(CommandLong, f"{mav}/cmd/command")
         self.cli_iv = self.create_client(MessageInterval, f"{mav}/set_message_interval")
 
+    def _init_mission(self):
         self.phase, self.t_phase = Ph.WAIT, self.now()
         self.u = np.zeros(4)
         self.u_land = 0.0
         self.z_ground = 0.0
-        self.traj = None
-        self.prof = None
-        self.ref = None
+        self.traj = self.prof = self.ref = None
+        self.t_descent = 0.0
+        self.t_touch = None
+        self.folded_for_landing = False
+        self.yaw_ref = 0.0
         self.att_d = np.zeros(3)
         self.cmd = (0.0, 0.0)
-        self._t_streams = -1e9
         self.req = None
         self.t_ok = None
         self.abort_reason = ""
-        self.rows = []
         self.t0 = self.now()
-        self.dt = 1.0 / self.rate
-        self._dbg = p("debug_timing", False).value
         self._n_step = 0
-        self._w_last = time.perf_counter()
-        self.create_timer(self.dt, self.step)
-        self.get_logger().info(f"Bộ điều khiển bay: {self.ctrl_name}; kịch bản: chạy {self.drive1_len} m"
-                               f" → bay {self.path} ở {self.altitude} m → chạy vòng R = {self.circle_r} m")
+        self.logger = MissionLog(self.log_dir, self.ctrl_name)
 
     # ═════════════ tiện ích ═════════════
     def now(self):
@@ -207,7 +224,7 @@ class AtmoMission(Node):
     def publish_ref(self):
         if self.phase == Ph.FLY and self.ref is not None:
             p, yaw = self.ref.p, self.yaw_ref
-        elif self.phase in (Ph.DRIVE1, Ph.DRIVE2):
+        elif self.phase in DRIVE_PHASES:
             p, yaw = [*self.tracker.ref[:2], self.z_ground + ground_height(PHI_DRIVE)], self.tracker.ref[2]
         else:
             return
@@ -215,26 +232,6 @@ class AtmoMission(Node):
 
     def in_phase(self):
         return self.now() - self.t_phase
-
-    def on_pose(self, m):
-        t = self.now()
-        if self.t_pose > 0:
-            self.max_gap = max(self.max_gap, t - self.t_pose)
-        q = m.pose.orientation
-        self.pos = np.array([m.pose.position.x, m.pose.position.y, m.pose.position.z])
-        self.R = quat_to_rot(q.w, q.x, q.y, q.z)
-        self.t_pose = t
-
-    def on_vel(self, m):
-        self.vel = np.array([m.twist.linear.x, m.twist.linear.y, m.twist.linear.z])
-
-    def on_imu(self, m):
-        w = m.angular_velocity
-        self.omega = np.array([w.x, w.y, w.z])
-        self.t_imu = self.now()
-
-    def on_phi(self, m):
-        self.phi = float(m.data)
 
     def z_rel(self):
         return float(self.pos[2] - self.z_ground)
@@ -248,25 +245,12 @@ class AtmoMission(Node):
             return None
         return cli.call_async(req)
 
-    def send_rc(self, u, switch=SW_ON):
-        msg = OverrideRCIn()
-        ch = [NOCHANGE] * 18
-        pwm = u_to_pwm(u, self.pwm_min, self.pwm_max, self.kT_scale)
-        for i in range(4):
-            ch[RC_FIRST - 1 + i] = int(round(pwm[i]))
-        ch[RC_SWITCH - 1] = switch
-        msg.channels = ch
-        self.pub_rc.publish(msg)
-        return pwm
+    def send_rc(self, u):
+        self.pub_rc.publish(motor_override(u, pwm_min=self.pwm_min, pwm_max=self.pwm_max,
+                                           kT_scale=self.kT_scale))
 
     def release_rc(self):
-        msg = OverrideRCIn()
-        ch = [NOCHANGE] * 18
-        for i in range(8, 18):
-            ch[i] = RELEASE_HIGH
-        ch[RC_SWITCH - 1] = SW_OFF
-        msg.channels = ch
-        self.pub_rc.publish(msg)
+        self.pub_rc.publish(release_override())
 
     def force_disarm(self):
         r = CommandLong.Request()
@@ -280,7 +264,7 @@ class AtmoMission(Node):
         if t - self._t_streams < 1.0 or not self.cli_iv.service_is_ready():
             return
         self._t_streams = t
-        for mid, hz in ((31, 100.0), (32, 50.0), (30, 50.0)):   # ATTITUDE_QUATERNION, LOCAL_POSITION_NED, ATTITUDE
+        for mid, hz in STREAM_RATES:
             r = MessageInterval.Request()
             r.message_id, r.message_rate = mid, hz
             self.cli_iv.call_async(r)
@@ -288,7 +272,7 @@ class AtmoMission(Node):
     def phi_cmd(self, phi):
         """Gửi φ_ref khi đổi đích (và nhắc lại mỗi 1 s phòng mất tin)."""
         t = self.now()
-        if getattr(self, "_phi_sent", None) != phi or t - self._t_phi_sent > 1.0:
+        if self._phi_sent != phi or t - self._t_phi_sent > 1.0:
             self.pub_phi.publish(Float64(data=float(phi)))
             self._phi_sent, self._t_phi_sent = phi, t
 
@@ -310,6 +294,30 @@ class AtmoMission(Node):
         t = self.now()
         return t - self.t_pose > self.stale_timeout or t - self.t_imu > self.stale_timeout
 
+    # ── callback ──
+    def on_state(self, m):
+        self.fcu = m
+
+    def on_pose(self, m):
+        t = self.now()
+        if self.t_pose > 0:
+            self.max_gap = max(self.max_gap, t - self.t_pose)
+        q = m.pose.orientation
+        self.pos = np.array([m.pose.position.x, m.pose.position.y, m.pose.position.z])
+        self.R = quat_to_rot(q.w, q.x, q.y, q.z)
+        self.t_pose = t
+
+    def on_vel(self, m):
+        self.vel = np.array([m.twist.linear.x, m.twist.linear.y, m.twist.linear.z])
+
+    def on_imu(self, m):
+        w = m.angular_velocity
+        self.omega = np.array([w.x, w.y, w.z])
+        self.t_imu = self.now()
+
+    def on_phi(self, m):
+        self.phi = float(m.data)
+
     # ═════════════ chu kỳ chính ═════════════
     def step(self):
         w = time.perf_counter()
@@ -317,7 +325,8 @@ class AtmoMission(Node):
             gap = w - self._w_last
             self._w_last = w
             if gap > 0.05:
-                self.get_logger().warn(f"[dbg] chu kỳ trễ {gap:.3f} s (pose {self.now() - self.t_pose:.3f}, imu {self.now() - self.t_imu:.3f})")
+                self.get_logger().warn(f"[dbg] chu kỳ trễ {gap:.3f} s (pose {self.now() - self.t_pose:.3f},"
+                                       f" imu {self.now() - self.t_imu:.3f})")
         self._step()
         if self._dbg and time.perf_counter() - w > 0.02:
             self.get_logger().warn(f"[dbg] step chạy {time.perf_counter() - w:.3f} s ở pha {self.phase}")
@@ -328,18 +337,18 @@ class AtmoMission(Node):
         self.pub_contact.publish(Bool(data=ph in GROUND_PHASES or (ph == Ph.SPINUP and not self.airborne())))
         if ph == Ph.WAIT:
             return self.ph_wait()
-        if self.stale() and ph not in (Ph.DONE, Ph.ABORT):
+        if ph not in END_PHASES and self.stale():
             t = self.now()
             return self.abort(f"mất dữ liệu trạng thái: pose trễ {t - self.t_pose:.2f} s, "
                               f"imu trễ {t - self.t_imu:.2f} s")
         if ph in (Ph.FLY, Ph.SPINUP) and max(abs(rot_to_euler(self.R)[:2])) > self.tilt_abort:
             return self.abort("nghiêng quá giới hạn")
         getattr(self, "ph_" + ph.lower())()
-        if ph not in (Ph.DONE, Ph.ABORT):
+        if ph not in END_PHASES:
             self.log()
-            if self._n_step % 5 == 0:          # 20 Hz cho RViz
+            self._n_step += 1
+            if self._n_step % VIZ_DIVIDER == 0:      # 20 Hz cho RViz
                 self.publish_ref()
-        self._n_step += 1
 
     def airborne(self):
         return self.pos is not None and self.phi is not None and \
@@ -450,36 +459,49 @@ class AtmoMission(Node):
         pr, vr, ar = self.traj(t)
         self.ref = Reference(pr, vr, ar, self.yaw_ref)
         if t >= self.t_descent and not self.folded_for_landing:
+            # Hạ cánh: GIỮ bánh mở (φ = φ_land) tới khi chạm đất, chưa gập.
             self.phi_cmd(self.phi_land)
             self.folded_for_landing = True
-            self.get_logger().info(f"hạ độ cao, gập φ → {math.degrees(self.phi_land):.0f}°")
+            self.get_logger().info(f"hạ độ cao, giữ bánh cho hạ cánh φ → {math.degrees(self.phi_land):.0f}°")
         out = self.ctrl.update(self.state(), self.ref, self.dt)
         self.att_d = out.att_d
         self.u = out.alloc.u
         self.send_rc(self.u)
-        # chạm đất: đang hạ, gần mặt đất và vận tốc đứng đã về ~0
-        if t > self.t_descent + 0.5 * self.descent_time:
-            near = self.z_rel() < ground_height(self.phi) + 0.04
-            if near and self.vel[2] > -0.05:
-                self.t_touch = self.t_touch or self.now()
-            else:
-                self.t_touch = None
-            if (self.t_touch and self.now() - self.t_touch > 0.15) or \
-                    self.z_rel() < ground_height(self.phi) + 0.01:
-                self.u_land = float(self.u.mean())
-                self.ctrl.integrate = False
-                self.goto(Ph.LAND, f"chạm đất (v_z = {self.vel[2]:.2f} m/s), giảm lực đẩy đều")
+        if t > self.t_descent + 0.5 * self.descent_time and self.touched_down():
+            self.u_land = float(self.u.mean())
+            self.ctrl.integrate = False
+            self.goto(Ph.LAND, f"chạm đất (v_z = {self.vel[2]:.2f} m/s), giảm lực đẩy đều")
         if t > self.traj.T + 8.0:
             self.abort("không phát hiện chạm đất")
+
+    def touched_down(self) -> bool:
+        """Đang hạ, gần mặt đất và vận tốc đứng đã về ~0 trong ít nhất 0,15 s."""
+        near = self.z_rel() < ground_height(self.phi) + 0.04
+        if near and self.vel[2] > -0.05:
+            self.t_touch = self.t_touch or self.now()
+        else:
+            self.t_touch = None
+        return bool((self.t_touch and self.now() - self.t_touch > 0.15)) or \
+            self.z_rel() < ground_height(self.phi) + 0.01
+
+    def landing_confirmed(self) -> bool:
+        """Đã đáp hẳn: FCU disarm và không còn báo trên không, và đã ở gần mặt đất."""
+        st = self.fcu
+        in_air = getattr(st, "landed_state", None) in (2, 3, 4)   # IN_AIR/TAKEOFF/LANDING
+        if in_air or st.armed:
+            return False
+        return self.pos is not None and self.z_rel() < ground_height(self.phi) + 0.05
 
     def ph_land(self):
         k = max(0.0, 1.0 - self.in_phase() / self.land_ramp)
         self.u = np.full(4, self.u_land * k)
         self.send_rc(self.u)
+        # Giữ bánh mở trong suốt quá trình hạ cánh.
+        self.phi_cmd(self.phi_land)
         if k <= 0.0:
             self.finish_motors()
             self.t_ok = None
-            self.goto(Ph.FOLD, "disarm, gập tay lên 90°")
+            self.goto(Ph.FOLD, "đã hạ cánh + disarm, gập bánh về trạng thái xe")
 
     def finish_motors(self):
         for _ in range(3):
@@ -488,6 +510,8 @@ class AtmoMission(Node):
         self.force_disarm()
 
     def ph_fold(self):
+        if not self.landing_confirmed():
+            return                      # chờ đáp hẳn rồi mới gập (an toàn)
         self.phi_cmd(PHI_DRIVE)
         if self.phi_settled(PHI_DRIVE):
             if self.circle_r > 0:
@@ -516,7 +540,7 @@ class AtmoMission(Node):
     def abort(self, reason):
         self.abort_reason = reason
         self.get_logger().error(f"ABORT ở pha {self.phase}: {reason}")
-        if self.phase in (Ph.FLY,) and self.fcu.armed:
+        if self.phase == Ph.FLY and self.fcu.armed:
             # trả quyền cho ArduPilot và để nó tự hạ cánh
             self.release_rc()
             r = SetMode.Request()
@@ -531,35 +555,26 @@ class AtmoMission(Node):
     def log(self):
         if self.pos is None or self.vel is None or self.phi is None:
             return
-        e = rot_to_euler(self.R)
         ref = self.ref.p if (self.ref is not None and self.phase == Ph.FLY) else [math.nan] * 3
-        tr = self.tracker.ref if self.phase in (Ph.DRIVE1, Ph.DRIVE2) else [math.nan] * 3
-        self.rows.append([round(self.now() - self.t0, 3), self.phase, *self.pos, *self.vel, *ref,
-                          *e, *self.att_d, *self.omega, self.phi, *self.u, *self.cmd, *tr])
+        tr = self.tracker.ref if self.phase in DRIVE_PHASES else [math.nan] * 3
+        self.logger.append(self.now() - self.t0, self.phase, self.pos, self.vel, ref,
+                           rot_to_euler(self.R), self.att_d, self.omega, self.phi,
+                           self.u, self.cmd, tr)
 
     def save(self):
-        if not self.rows:
-            return
-        d = os.path.join(self.log_dir, f"{self.ctrl_name}_{datetime.now():%Y%m%d_%H%M%S}")
-        os.makedirs(d, exist_ok=True)
-        hdr = ["t", "phase", "x", "y", "z", "vx", "vy", "vz", "x_ref", "y_ref", "z_ref",
-               "roll", "pitch", "yaw", "roll_d", "pitch_d", "yaw_d", "p", "q", "r", "phi",
-               "u1", "u2", "u3", "u4", "v_cmd", "w_cmd", "xg_ref", "yg_ref", "yawg_ref"]
-        with open(os.path.join(d, "log.csv"), "w", newline="") as f:
-            w = csv.writer(f)
-            w.writerow(hdr)
-            w.writerows(self.rows)
-        with open(os.path.join(d, "info.txt"), "w") as f:
-            f.write(f"controller={self.ctrl_name}\nz_ground={self.z_ground}\n"
-                    f"abort={self.abort_reason}\nmax_pose_gap={self.max_gap:.3f}\n")
-        self.get_logger().info(f"Đã lưu log: {d} (khoảng hở pose dài nhất {self.max_gap:.2f} s)")
+        self.logger.z_ground = self.z_ground
+        self.logger.abort_reason = self.abort_reason
+        self.logger.max_gap = self.max_gap
+        d = self.logger.save()
+        if d:
+            self.get_logger().info(f"Đã lưu log: {d} (khoảng hở pose dài nhất {self.max_gap:.2f} s)")
 
 
 def main():
     rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
     node = AtmoMission()
     try:
-        while rclpy.ok() and node.phase not in (Ph.DONE, Ph.ABORT):
+        while rclpy.ok() and node.phase not in END_PHASES:
             rclpy.spin_once(node, timeout_sec=0.1)
         t_end = time.time() + 1.0
         while rclpy.ok() and time.time() < t_end:

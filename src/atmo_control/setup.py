@@ -22,7 +22,6 @@ setup(
     maintainer_email='trananh260697@gmail.com',
     description='Bộ điều khiển cho robot bay–chạy biến hình',
     license='BSD-3-Clause',
-    tests_require=['pytest'],
     entry_points={
         'console_scripts': [
             'atmo_mission = atmo_control.common.mission_node:main',

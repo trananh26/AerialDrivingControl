@@ -6,7 +6,7 @@
     rate: 100.0                # Hz
     # Chạy đất 1
     drive1_length: 2.0         # m (0 = bỏ)
-    drive_speed: 0.5           # m/s
+    drive_speed: 0.2            # m/s (đo vòng R=1 m: 1.00 vòng, RMS 0,038 m với va chạm donut, μ=0,8)
     drive_accel: 0.5           # m/s²
     # Cất cánh: mở tay rồi tăng lực đẩy đều
     takeoff_phi: 0.785398      # rad (π/4)

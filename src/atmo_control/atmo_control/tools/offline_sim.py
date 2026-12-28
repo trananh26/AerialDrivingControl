@@ -21,11 +21,9 @@ import numpy as np
 
 from ..common.flight import Reference, State
 from ..common.geometry import rot_to_euler
-from ..common.model import AtmoModel
+from ..common.model import G, AtmoModel
 from ..common.trajectory import Hold, Lemniscate, Quintic, Sequence
 from ..registry import CONTROLLERS, make_controller
-
-G = 9.81
 
 
 def scenario(h=3.0, A=2.0, T8=20.0):

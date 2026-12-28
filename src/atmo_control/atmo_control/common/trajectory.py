@@ -35,11 +35,6 @@ class Quintic:
         return self.p0 + s * self.d, ds * self.d, dds * self.d
 
 
-def peak_rate_time(delta: float, rate_max: float, T_min: float = 0.5) -> float:
-    """T nhỏ nhất để đa thức bậc 5 đi Δ với tốc độ đỉnh (1,875·Δ/T) ≤ rate_max."""
-    return max(T_min, 1.875 * abs(delta) / rate_max)
-
-
 class Hold:
     def __init__(self, p, T: float):
         self.p = np.asarray(p, dtype=float)

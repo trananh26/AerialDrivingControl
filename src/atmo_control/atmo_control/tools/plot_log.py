@@ -19,6 +19,7 @@ import os
 import numpy as np
 
 LOG_ROOT = os.path.expanduser("~/AtmoLogs")
+PHASE_COL = "phase"
 
 
 def runs():
@@ -34,10 +35,13 @@ def load(path):
         rows = list(r)
     d = {h: np.array([row[i] for row in rows]) for i, h in enumerate(hdr)}
     for h in hdr:
-        if h != "phase":
+        if h != PHASE_COL:
             d[h] = d[h].astype(float)
     d["_dir"] = os.path.dirname(path)
     d["_name"] = os.path.basename(os.path.dirname(path))
+    for k in ("t", "x", "y", "z"):
+        if k not in d:
+            raise SystemExit(f"{path}: log thiếu cột '{k}' (log từ bản atmo_mission cũ?)")
     return d
 
 

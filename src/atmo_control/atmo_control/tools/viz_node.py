@@ -12,8 +12,9 @@ Vào:  /mavros/local_position/pose          → TF map → base_link, đường 
 Ra:   /tf (map → base_link), /atmo/viz/actual_path, /atmo/viz/markers
 Phần còn lại của robot (tay gập, bánh, cánh) do robot_state_publisher dựng từ URDF.
 joint_states của Gazebo mang tem thời gian mô phỏng, còn pose MAVROS mang tem thời gian
-thực → RViz không ghép được chuỗi TF. Node này đóng lại tem thời gian thực:
-      /atmo/viz/joint_states_sim (đã giảm 30 Hz) → /atmo/viz/joint_states → robot_state_publisher
+thực → RViz không ghép được chuỗi TF (hai mốc cách nhau hàng chục năm). Node này đóng
+lại tem bằng giờ thực để khớp MAVROS:
+      /atmo/joint_states → /atmo/viz/joint_states → robot_state_publisher
 Chữ trên RViz không dấu: font của RViz chỉ có ký tự ASCII.
 """
 from __future__ import annotations
@@ -85,8 +86,13 @@ class AtmoViz(Node):
             self.path.poses.append(m)
             del self.path.poses[:-self.max_pts]
 
+    def stamp(self):
+        """Tem thời gian hiện hành: giờ mô phỏng nếu use_sim_time (cùng nguồn với
+        /atmo/joint_states của Gazebo), ngược lại giờ thực."""
+        return self.get_clock().now().to_msg()
+
     def on_joints(self, m: JointState):
-        m.header.stamp = self.get_clock().now().to_msg()
+        m.header.stamp = self.stamp()
         self.pub_js.publish(m)
 
     def on_ref(self, m):
@@ -103,7 +109,7 @@ class AtmoViz(Node):
     def marker(self, mid, mtype, color, scale):
         mk = Marker()
         mk.header.frame_id = self.frame
-        mk.header.stamp = self.get_clock().now().to_msg()
+        mk.header.stamp = self.stamp()
         mk.ns, mk.id, mk.type, mk.action = "atmo", mid, mtype, Marker.ADD
         mk.color = ColorRGBA(r=float(color[0]), g=float(color[1]), b=float(color[2]), a=float(color[3]))
         mk.scale.x = mk.scale.y = mk.scale.z = scale
@@ -111,7 +117,7 @@ class AtmoViz(Node):
         return mk
 
     def publish(self):
-        self.path.header.stamp = self.get_clock().now().to_msg()
+        self.path.header.stamp = self.stamp()
         self.pub_path.publish(self.path)
         arr = MarkerArray()
         if self.ref is not None and self.phase in ("DRIVE1", "FLY", "DRIVE2"):
