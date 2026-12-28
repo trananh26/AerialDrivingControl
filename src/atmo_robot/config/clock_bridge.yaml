@@ -1,0 +1,8 @@
+---
+# Gazebo -> ROS: chỉ /clock, bridge chạy ở namespace gốc nên /clock là /clock.
+# Tách khỏi atmo_bridge.yaml (chạy trong namespace robot, sẽ thành /<robot>/clock).
+- ros_topic_name: "/clock"
+  gz_topic_name: "/clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_type_name: "gz.msgs.Clock"
+  direction: GZ_TO_ROS
