@@ -10,14 +10,6 @@
 	path = src/ardupilot_gz
 	url = https://github.com/NguyenAn20279/ardupilot_gz.git
 	branch = feat/arducopter-only-gazebo-sitl
-[submodule "src/ardupilot_sitl_models"]
-	path = src/ardupilot_sitl_models
-	url = https://github.com/NguyenAn20279/SITL_Models.git
-	branch = feat/arducopter-only-gazebo-sitl
-[submodule "src/micro_ros_agent"]
-	path = src/micro_ros_agent
-	url = https://github.com/NguyenAn20279/micro-ROS-Agent.git
-	branch = humble
 [submodule "src/ros_gz"]
 	path = src/ros_gz
 	url = https://github.com/NguyenAn20279/ros_gz.git
