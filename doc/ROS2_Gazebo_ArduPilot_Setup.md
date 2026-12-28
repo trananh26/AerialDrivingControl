@@ -88,10 +88,9 @@ cd ~/AerialDrivingControl && git submodule update --init --recursive
 ```
 
 Các thư mục `src/ardupilot`, `src/ardupilot_gazebo`, `src/ardupilot_gz`,
-`src/ardupilot_sitl_models`, `src/micro_ros_agent`, `src/ros_gz`, `src/sdformat_urdf`
-là submodule (fork của ArduPilot / Gazebo, chứa plugin ArduPilot cho Gazebo).
-Mã của đề tài nằm ở `src/atmo_robot` (mô hình robot, SDF/URDF, launch, node gập/chạy)
-và `src/atmo_control` (các bộ điều khiển và node nhiệm vụ).
+`src/ros_gz`, `src/sdformat_urdf` là submodule (fork của ArduPilot / Gazebo, chứa plugin
+ArduPilot cho Gazebo). Mã của đề tài nằm ở `src/atmo_robot` (mô hình robot, SDF/URDF, launch,
+node gập/chạy) và `src/atmo_control` (các bộ điều khiển và node nhiệm vụ).
 
 Cài các gói ArduPilot cần:
 
@@ -108,12 +107,21 @@ rm -f .lock-waf_linux_build
 cd ~/AerialDrivingControl
 source /opt/ros/humble/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
-colcon build --packages-up-to ardupilot_gz_bringup atmo_robot atmo_control
+# Nếu python3 trên PATH là virtualenv (ví dụ PlatformIO), cần đủ module build của ROS 2:
+python3 -m pip install 'empy==3.3.4' catkin_pkg lark
+colcon build --packages-up-to atmo_robot atmo_control --symlink-install
 source install/setup.bash
 ```
 
 Build lần đầu mất khá lâu (ArduPilot SITL). Sau đó, sửa gói nào chỉ cần build lại gói đó,
 ví dụ `colcon build --packages-select atmo_robot`.
+
+Nếu lỗi `you need to install empy with 'python3 -m pip install empy==3.3.4'` khi build
+`ardupilot_sitl`, nguyên nhân là `./waf` dùng `#!/usr/bin/env python3` nhưng interpreter
+đầu tiên trên PATH không có `empy`. Cài `empy` cho interpreter đó, hoặc build với
+`PATH=/usr/bin:/bin:/opt/ros/humble/bin colcon build ...` (Python hệ thống đã có
+`python3-empy`). `src/ardupilot/Tools/ros2/ardupilot_sitl/CMakeLists.txt` của fork cũng
+đã chọn interpreter có `empy` để gọi `waf`.
 
 Mỗi terminal mới đều cần:
 

@@ -8,9 +8,10 @@ Mã nguồn ở `src/atmo_robot/`; đường dẫn file trong bảng tính từ 
 
 | File | Dùng cho |
 |---|---|
-| `models/atmo/model.sdf` | Gazebo: thân, 2 tay gập, 4 vành bánh, 4 cánh, cảm biến, servo gập, motor bánh |
-| `models/atmo_with_ardupilot/model.sdf` | + lực đẩy cánh (LiftDrag) + ArduPilotPlugin cho SITL |
-| `urdf/atmo.urdf` | ROS (robot_state_publisher, RViz, MoveIt), MATLAB `importrobot`, PyBullet… |
+| `models/atmo_base/model.sdf` | Gazebo: thân, 2 tay gập, 4 vành bánh, 4 cánh, cảm biến (IMU/GPS/baro/mag) |
+| `models/atmo/model.sdf` | `<include>` atmo_base + servo gập, motor bánh |
+| `models/atmo_with_ardupilot/model.sdf` | `<include>` atmo + lực đẩy cánh (LiftDrag) + ArduPilotPlugin cho SITL |
+| `urdf/atmo.urdf` | ROS (robot_state_publisher, RViz, MoveIt), MATLAB `importrobot`, PyBullet… — không dùng cho Gazebo/SITL |
 | `models/atmo/meshes/*.stl` | Vành bánh, vành răng 126T, đai Ω (hiển thị) |
 | `config/gazebo-atmo.parm` | Tham số ArduCopter (Quad-X, PID quy đổi theo độ nhạy, tham số cho đường passthrough của `atmo_control`) |
 | `tools/gen_atmo_model.py` | **Nguồn duy nhất của thông số**: sinh lại SDF, URDF, STL |
@@ -34,15 +35,16 @@ rồi `colcon build --packages-select atmo_robot`. Không sửa tay các file si
 colcon build --packages-select atmo_robot
 source install/setup.bash
 
-# Gazebo + ArduCopter SITL + MAVROS, đặt ở cấu hình bay
+# Gazebo + ArduCopter SITL + MAVROS, spawn dạng xe (cánh gập hẳn, φ0 = π/2)
 ros2 launch atmo_robot atmo_runway.launch.py
-# đặt sẵn ở cấu hình chạy đất
-ros2 launch atmo_robot atmo_runway.launch.py phi0:=1.5708 z:=0.2
+# đặt ở cấu hình bay (cánh mở)
+ros2 launch atmo_robot atmo_runway.launch.py phi0:=0.0 z:=0.05
 # chỉ xem URDF trong RViz (không cần Gazebo), φ tự quét 0 ↔ 90°
 ros2 launch atmo_robot display.launch.py
 ```
 
-Đối số launch hay dùng: `phi0` (góc gập ban đầu, rad), `z` (độ cao spawn),
+Đối số launch hay dùng: `phi0` (góc gập ban đầu, rad; mặc định 1.5708 = dạng xe gập hẳn),
+`z` (độ cao spawn; mặc định 0.18 cho dạng xe, 0.05 khi bay),
 `use_gz_sim_gui:=false` (không giao diện), `use_mavros`, `ground_fold_assist`,
 `track_scale` (χ, hệ số giãn vết bánh bù trượt khi rẽ; Gazebo đo được 3,2, mặc định 1).
 

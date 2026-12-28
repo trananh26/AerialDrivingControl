@@ -10,9 +10,15 @@ logs/
 build/
 install/
 
-# File ArduPilot SITL tự tạo ở thư mục đang chạy
+# File ArduPilot SITL / MAVProxy tự tạo ở thư mục đang chạy
 eeprom.bin
 mav.parm
+mav_0_*.parm
 terrain/
 # Lua do sim_mission.launch.py tự chép từ src/atmo_control/lua/
 /scripts/
+
+# Python bytecode và cache test
+__pycache__/
+*.pyc
+.pytest_cache/

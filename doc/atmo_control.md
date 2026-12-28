@@ -68,7 +68,7 @@ trước khi lên SITL.
 ### Test
 
 ```bash
-cd src/atmo_control && python3 -m pytest test     # 14 test: mô hình, phân bổ, quỹ đạo, bám đất, 7 bộ
+cd src/atmo_control && python3 -m pytest test     # 15 test: mô hình, phân bổ, quỹ đạo, bám đất, 7 bộ
 ```
 
 ---
@@ -88,6 +88,8 @@ src/atmo_control/
 │   │   ├── ground_tracker.py   Kanayama + tích phân
 │   │   ├── trajectory.py       đa thức bậc 5, hình số 8, lịch tốc độ chạy đất
 │   │   ├── geometry.py         quaternion, góc Euler
+│   │   ├── rc_override.py      bản tin RC override CH9..13 (bật/tắt quyền motor cho Lua)
+│   │   ├── mission_log.py      ghi log.csv + info.txt của một lần chạy
 │   │   └── mission_node.py     node ROS: máy trạng thái, MAVROS, log
 │   ├── pid/  smc/  adrc/  rbf_adrc/  fuzzy_adrc/  fuzzy_smc/  rbf_smc/
 │   │                           mỗi thư mục một controller.py: chỉ luật điều khiển
@@ -167,8 +169,9 @@ mô-men                    τ_d = I_G(φ) ω̇_d + ω × I_G(φ) ω
 phân bổ theo φ            B_u(φ) u = [T_Σ; τ_d],  u ∈ [0, 1]
 ```
 
-`B_u(φ)`, `I_G(φ)`, tâm khối, vị trí và trục lực đẩy từng cánh tính từ URDF
-(`atmo_robot/urdf/atmo.urdf`) ở mỗi φ đo được, nên một luật dùng được cho mọi góc gập.
+`B_u(φ)`, `I_G(φ)`, tâm khối, vị trí và trục lực đẩy từng cánh tính từ SDF cơ khí
+(`atmo_robot/models/atmo_base/model.sdf`) ở mỗi φ đo được, nên một luật dùng được cho mọi góc gập.
+URDF (`atmo_robot/urdf/atmo.urdf`) chỉ còn cho TF/RViz/MATLAB.
 Cột i của B_u là [F_z; τ] do cánh i tạo ra khi u_i = 1: F_i = k_T n_i,
 τ_i = (r_i − c) × F_i − σ_i k_M k_T n_i (σ = +1 cánh quay CCW). Kiểm tra: u_hover(0) = 0,381,
 u_hover(45°) = 0,539 (báo cáo: 0,54); ở φ = 90° B_u suy biến (cánh nằm ngang).

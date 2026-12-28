@@ -1,7 +1,7 @@
 # Ghi chú kỹ thuật: mô hình multirotor trong Gazebo cho ArduPilot SITL
 
 Các quy ước bắt buộc khi dựng mô hình Gazebo chạy với ArduCopter SITL qua `ArduPilotPlugin`,
-áp dụng cho mô hình robot bay–chạy: `src/atmo_robot/models/atmo/`, `atmo_with_ardupilot/`,
+áp dụng cho mô hình robot bay–chạy: `src/atmo_robot/models/atmo_base/`, `atmo/`, `atmo_with_ardupilot/`,
 `config/gazebo-atmo.parm` (tất cả sinh từ `src/atmo_robot/tools/gen_atmo_model.py`).
 
 Phải giữ đúng các mục dưới đây, nếu không mô hình sẽ lật ngay khi cất cánh, không spawn
