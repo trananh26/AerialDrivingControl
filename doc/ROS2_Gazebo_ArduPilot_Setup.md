@@ -108,7 +108,7 @@ cd ~/AerialDrivingControl
 source /opt/ros/humble/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 # Nếu python3 trên PATH là virtualenv (ví dụ PlatformIO), cần đủ module build của ROS 2:
-python3 -m pip install 'empy==3.3.4' catkin_pkg lark
+python3 -m pip install 'empy==3.3.4' pexpect catkin_pkg lark pytest
 colcon build --packages-up-to atmo_robot atmo_control --symlink-install
 source install/setup.bash
 ```
@@ -116,12 +116,12 @@ source install/setup.bash
 Build lần đầu mất khá lâu (ArduPilot SITL). Sau đó, sửa gói nào chỉ cần build lại gói đó,
 ví dụ `colcon build --packages-select atmo_robot`.
 
-Nếu lỗi `you need to install empy with 'python3 -m pip install empy==3.3.4'` khi build
+Nếu lỗi `you need to install empy ...` hoặc `you need to install pexpect ...` khi build
 `ardupilot_sitl`, nguyên nhân là `./waf` dùng `#!/usr/bin/env python3` nhưng interpreter
-đầu tiên trên PATH không có `empy`. Cài `empy` cho interpreter đó, hoặc build với
+đầu tiên trên PATH thiếu module. Cài các module trên cho interpreter đó, hoặc build với
 `PATH=/usr/bin:/bin:/opt/ros/humble/bin colcon build ...` (Python hệ thống đã có
-`python3-empy`). `src/ardupilot/Tools/ros2/ardupilot_sitl/CMakeLists.txt` của fork cũng
-đã chọn interpreter có `empy` để gọi `waf`.
+`python3-empy`, `python3-pexpect`). `src/ardupilot/Tools/ros2/ardupilot_sitl/CMakeLists.txt`
+của fork cũng đã tự chọn interpreter có đủ `em` và `pexpect` để gọi `waf`.
 
 Mỗi terminal mới đều cần:
 
